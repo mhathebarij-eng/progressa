@@ -1,0 +1,24 @@
+@startuml uc_contacts
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Enseignant as teacher
+actor Parent as parent
+
+usecase "Afficher contacts\nfiltrés par rôle" as UC1
+usecase "Rechercher un\ncontact par nom" as UC2
+usecase "Sélectionner un contact\npour démarrer une conversation" as UC3
+usecase "Aucun contact\ndisponible" as UC4
+
+teacher -- UC1
+parent -- UC1
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC1 ..> UC4 : <<extend>>
+
+note right of UC1 : Enseignants voient parents/élèves\nParents voient enseignants
+
+@enduml

@@ -1,0 +1,31 @@
+@startuml Profil_Preferences
+hide footbox
+title Diagramme de Séquence - Gestion du Profil et Préférences
+
+actor Utilisateur
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+Utilisateur -> FE: Accéder à "Mon Profil"
+activate FE
+FE -> BE: Demander les données du profil
+activate BE
+BE -> DB: Charger données utilisateur
+DB --> BE: Profil complet
+BE --> FE: Afficher les informations
+deactivate BE
+
+Utilisateur -> FE: Modifier mes préférences de notification
+FE -> BE: Enregistrer les nouvelles préférences
+activate BE
+BE -> DB: Mettre à jour les réglages
+activate DB
+DB --> BE: Succès
+deactivate DB
+BE --> FE: Préférences enregistrées
+deactivate BE
+FE --> Utilisateur: Confirmation visuelle
+deactivate FE
+
+@enduml

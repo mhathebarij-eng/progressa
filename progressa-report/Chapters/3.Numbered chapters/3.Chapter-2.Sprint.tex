@@ -1,0 +1,147 @@
+\section{Développement du Sprint 2}
+
+\subsection{Introduction}
+Ce sprint est consacré au développement des fonctionnalités de gestion académique, qui constituent le cœur fonctionnel de l'application. Il couvre la conception de l'interface interactive des emplois du temps, le module de saisie groupée des notes et des absences pour les enseignants, les interfaces de consultation des résultats scolaires pour les parents et les élèves, ainsi que le sélecteur de profil permettant aux parents de basculer entre plusieurs enfants.
+
+\subsection{Backlog du Sprint 2}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{8.5cm}|>{\centering\arraybackslash}p{2cm}|}
+        \hline
+        \textbf{ID} & \textbf{Fonctionnalité} & \textbf{User Story} & \textbf{Priorité} \\
+        \hline
+        1 & Consultation de l'emploi du temps & En tant qu'élève ou enseignant, je souhaite explorer mon planning via une interface interactive avec mise en évidence de la session en cours. & Élevée \\
+        \hline
+        2 & Saisie groupée des notes & En tant qu'enseignant, je souhaite enregistrer les notes de tous les élèves d'une classe en une seule opération. & Élevée \\
+        \hline
+        3 & Suivi des présences et absences & En tant qu'enseignant, je souhaite signaler les absences en temps réel avec saisie en masse. & Élevée \\
+        \hline
+        4 & Consultation des résultats & En tant que parent ou élève, je souhaite consulter l'historique des notes et des moyennes. & Élevée \\
+        \hline
+        5 & Sélecteur de profil enfant & En tant que parent, je souhaite basculer entre les profils de mes enfants via un sélecteur dédié. & Élevée \\
+        \hline
+    \end{tabular}
+    \caption{Backlog du Sprint 2}
+\end{table}
+
+\subsection{Conception}
+
+\subsubsection*{Diagrammes de séquence}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/2-consultation-emploi-temps.jpg}
+    \caption{Diagramme de séquence -- Consulter l'emploi du temps}
+    \label{fig:seq_timetable}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/2-saisie-notes.jpg}
+    \caption{Diagramme de séquence -- Saisir les notes}
+    \label{fig:seq_grades}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/2-saisie-presence.jpg}
+    \caption{Diagramme de séquence -- Signaler les absences}
+    \label{fig:seq_attendance}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/2-consultation-resultats.jpg}
+    \caption{Diagramme de séquence -- Consulter les résultats scolaires}
+    \label{fig:seq_results}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/2-selecteur-enfant.jpg}
+    \caption{Diagramme de séquence -- Basculer entre les profils enfants}
+    \label{fig:seq_child}
+\end{figure}
+
+\subsection{Interface}
+Dans cette partie, nous exposons les principales interfaces développées durant ce sprint à travers des captures d'écran.
+
+\subsubsection*{1. Emploi du temps interactif}
+L'interface de l'emploi du temps présente une timeline verticale fluide avec mise en évidence automatique de la session en cours, offrant une navigation intuitive entre les jours.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/page-timetable-view.jpg}
+    \caption{Interface de l'emploi du temps interactif}
+    \label{fig:ui_timetable}
+\end{figure}
+
+\subsubsection*{2. Saisie groupée des notes}
+Cette interface permet à l'enseignant de saisir les notes de tous les élèves d'une classe en une seule opération, avec validation en temps réel des valeurs saisies.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/page-grades-list.jpg}
+    \caption{Interface de saisie groupée des notes}
+    \label{fig:ui_grades}
+\end{figure}
+
+\subsubsection*{3. Suivi des présences et absences}
+L'interface de suivi des présences offre une vue claire de la liste des élèves avec un système de marquage rapide pour les absences et les retards.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/page-class-attendance-list.jpg}
+    \caption{Interface de suivi des présences et absences}
+    \label{fig:ui_attendance}
+\end{figure}
+
+\subsubsection*{4. Consultation des résultats scolaires}
+Les élèves et les parents accèdent à une vue détaillée des résultats par matière, avec les moyennes et la progression académique.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/page-exams.jpg}
+    \caption{Interface de consultation des résultats scolaires}
+    \label{fig:ui_results}
+\end{figure}
+
+\subsubsection*{5. Sélecteur de profil enfant}
+Le sélecteur permet au parent de basculer rapidement entre les dossiers de ses enfants, actualisant instantanément toutes les données affichées.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/only-parent/page-home-parent-a.jpg}
+    \caption{Interface du sélecteur de profil enfant}
+    \label{fig:ui_child}
+\end{figure}
+
+\subsection{Validation et Tests Fonctionnels}
+Afin de garantir le bon fonctionnement des modules académiques développés durant ce sprint, nous avons mené une série de tests fonctionnels. Le tableau suivant récapitule les principaux scénarios de validation.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}p{4cm}|c|}
+        \hline
+        \textbf{ID} & \textbf{Scénario de test} & \textbf{Résultat attendu} & \textbf{Statut} \\
+        \hline
+        T2.1 & Saisie d'une note valide par l'enseignant. & Note enregistrée et moyenne recalculée automatiquement. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T2.2 & Saisie d'une note invalide (ex: 25/20). & Rejet de la saisie avec mise en évidence du champ en rouge. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T2.3 & Basculement entre deux profils enfants par le parent. & Actualisation immédiate du dashboard complet (notes, absences). & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T2.4 & Saisie en masse des absences d'une classe. & Statuts enregistrés pour tous les élèves listés simultanément. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T2.5 & Consultation de l'emploi du temps sans cours prévus. & Affichage d'un message indicatif au lieu d'une erreur. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+    \end{tabular}
+    \caption{Tableau de validation et tests -- Sprint 2}
+    \label{tab:tests_sprint2}
+\end{table}
+
+\subsection*{Conclusion du Sprint 2}
+Au cours de cette section, nous avons mené à bien le deuxième sprint de notre projet. Cette étape a débuté par la présentation du backlog associé, suivie de la conception technique et de l'illustration des interfaces développées pour chaque cas. Ce sprint marque une avancée significative dans le développement des fonctionnalités académiques, et nos efforts seront désormais orientés vers le troisième sprint consacré à la communication et aux notifications.

@@ -1,0 +1,32 @@
+@startuml uc_admin
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Administrateur as admin
+
+usecase "Accéder au tableau\nde bord de gestion" as UC1
+usecase "Gérer les utilisateurs\n(CRUD)" as UC2
+usecase "Gérer les classes\net matières" as UC3
+usecase "Gérer les inscriptions\net emplois du temps" as UC4
+usecase "Configurer les périodes\nacadémiques" as UC5
+usecase "Planifier les examens\net attribuer les rôles" as UC6
+usecase "Valider via le\nsystème RBAC Sanctum" as UC7
+usecase "Utilisateur déjà\nexistant (doublon)" as UC8
+usecase "Droits insuffisants\n(accès refusé)" as UC9
+
+admin -- UC1
+
+UC1 ..> UC2 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC1 ..> UC4 : <<include>>
+UC1 ..> UC5 : <<include>>
+UC1 ..> UC6 : <<include>>
+UC2 ..> UC7 : <<include>>
+UC2 ..> UC8 : <<extend>>
+UC7 ..> UC9 : <<extend>>
+
+note right of UC2 : Enseignants, élèves,\nparents
+
+@enduml

@@ -1,0 +1,25 @@
+@startuml Verification_2FA
+hide footbox
+title Diagramme de Séquence - Vérification Double Authentification
+
+actor Utilisateur
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+Utilisateur -> FE: Saisir code reçu par email
+activate FE
+FE -> BE: Envoyer code de vérification
+activate BE
+BE -> DB: Valider code temporaire
+activate DB
+DB --> BE: Code correct
+deactivate DB
+
+BE -> BE: Générer session sécurisée
+BE --> FE: Authentification validée
+deactivate BE
+FE --> Utilisateur: Accès final accordé
+deactivate FE
+
+@enduml

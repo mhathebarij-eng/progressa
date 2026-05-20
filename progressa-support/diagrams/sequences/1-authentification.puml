@@ -1,0 +1,31 @@
+@startuml Authentification
+hide footbox
+title Diagramme de Séquence - Authentification
+
+actor Utilisateur
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+Utilisateur -> FE: Saisir Email et Mot de passe
+activate FE
+FE -> BE: Demander authentification
+activate BE
+BE -> DB: Vérifier les identifiants
+activate DB
+DB --> BE: Informations utilisateur
+deactivate DB
+
+alt Authentification réussie
+    BE --> FE: Token d'accès (Sanctum)
+    FE --> Utilisateur: Rediriger vers Tableau de bord
+else Échec
+    BE --> FE: Erreur d'identifiants
+    FE --> Utilisateur: Afficher message d'erreur
+end
+deactivate BE
+deactivate FE
+
+note right of Utilisateur : Authentification pour tous rôles\n(Admin, Prof, Élève, Parent)
+
+@enduml

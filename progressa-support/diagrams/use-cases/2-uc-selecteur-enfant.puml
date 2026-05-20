@@ -1,0 +1,24 @@
+@startuml uc_child_switcher
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Parent as parent
+
+usecase "Afficher la liste\ndes enfants rattachés" as UC1
+usecase "Sélectionner\nl'enfant souhaité" as UC2
+usecase "Actualiser toutes\nles données" as UC3
+usecase "Mettre à jour\nle tableau de bord" as UC4
+usecase "Un seul enfant\n(pas de bascule)" as UC5
+
+parent -- UC1
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC1 ..> UC5 : <<extend>>
+
+note right of UC3 : Notes, absences,\nemploi du temps
+
+@enduml

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "304808897044",
+    "project_id": "progressa-tress",
+    "storage_bucket": "progressa-tress.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:304808897044:android:88de2d4cf1f8e31f7a5501",
+        "android_client_info": {
+          "package_name": "com.example.progressa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBM6wSh7toR3ySs51LvlbVZPvk3TvsmM2Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

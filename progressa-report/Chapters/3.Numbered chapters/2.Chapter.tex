@@ -1,0 +1,622 @@
+\chapter{Préparation du projet}
+\minitoc
+\newpage
+
+%% 2.1 Introduction
+\section{Introduction}
+Dans ce chapitre, nous commencerons par analyser et définir les besoins en identifiant les exigences fonctionnelles et non fonctionnelles de notre application. Ensuite, nous présenterons le diagramme global des cas d'utilisation en mettant en évidence les différents acteurs impliqués. Enfin, nous aborderons la gestion du projet en adoptant la méthodologie Scrum et en détaillant l'architecture technique choisie pour assurer une solution efficace et optimisée.
+
+%% 2.2 Spécifications des besoins
+\section{Spécifications des besoins}
+Au fil de cette section, nous allons explorer en profondeur les besoins fonctionnels et non fonctionnels de notre application. Nous procéderons ensuite à l'identification des divers acteurs impliqués, pour finalement définir le diagramme global des cas d'utilisation de l'application.
+
+%% 2.2.1 Spécification des besoins fonctionnels
+\subsection{Spécification des besoins fonctionnels}
+Les besoins fonctionnels nous permettent de présenter les actions fournies par le système et les attentes pour l'application future~\cite{Sommerville}. Notre application doit répondre aux exigences suivantes, restructurées pour une meilleure clarté~:
+
+\subsubsection*{Besoins Spécifiques par Rôle}
+Ces besoins représentent les fonctionnalités exclusives à chaque type d'utilisateur du système.
+
+% Table Admin
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{11.5cm}|}
+        \hline
+        \textbf{Utilisateur} & \textbf{Description des besoins fonctionnels spécifiques} \\
+        \hline
+        \textbf{Administrateur} & 
+        \begin{itemize}
+            \item \textbf{Gestion des utilisateurs~:} Création et modification des profils pour les enseignants, les élèves et les parents.
+            \item \textbf{Contrôle des données~:} Gestion des annonces, des classes, des matières, des périodes académiques et des sessions (trimestres).
+            \item \textbf{Logistique académique~:} Gestion des inscriptions, des calendriers d'examens et des emplois du temps globaux.
+        \end{itemize} \\
+        \hline
+    \end{tabular}
+    \caption{Besoins fonctionnels spécifiques pour l'administrateur}
+\end{table}
+
+% Table Enseignant
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{11.5cm}|}
+        \hline
+        \textbf{Utilisateur} & \textbf{Description des besoins fonctionnels spécifiques} \\
+        \hline
+        \textbf{Enseignant} & 
+        \begin{itemize}
+            \item \textbf{Gestion de l'assiduité~:} Enregistrer et gérer la présence des élèves lors des sessions.
+            \item \textbf{Gestion des notes~:} Saisir et modifier les notes et les évaluations des élèves.
+        \end{itemize} \\
+        \hline
+    \end{tabular}
+    \caption{Besoins fonctionnels spécifiques pour l'enseignant}
+\end{table}
+
+% Table Parent
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{11.5cm}|}
+        \hline
+        \textbf{Utilisateur} & \textbf{Description des besoins fonctionnels spécifiques} \\
+        \hline
+        \textbf{Parent} & 
+        \begin{itemize}
+            \item \textbf{Accès multi-profil~:} Basculer entre les profils de ses différents enfants associés.
+            \item \textbf{Suivi (Lecture seule)~:} Consulter les notes, l'assiduité, les examens, les emplois du temps et les annonces.
+        \end{itemize} \\
+        \hline
+    \end{tabular}
+    \caption{Besoins fonctionnels spécifiques pour le parent}
+\end{table}
+
+% Table Student
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{11.5cm}|}
+        \hline
+        \textbf{Utilisateur} & \textbf{Description des besoins fonctionnels spécifiques} \\
+        \hline
+        \textbf{Élève} & 
+        \begin{itemize}
+            \item \textbf{Tableau de bord personnel~:} Consulter (en lecture seule) ses notes, son assiduité, ses dates d'examens et ses emplois du temps.
+        \end{itemize} \\
+        \hline
+    \end{tabular}
+    \caption{Besoins fonctionnels spécifiques pour l'élève}
+\end{table}
+
+\subsubsection*{Permissions Partagées}
+Certaines fonctionnalités sont partagées entre plusieurs acteurs pour favoriser la communication et la cohésion.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}p{11cm}|}
+        \hline
+        \textbf{Fonctionnalité} & \textbf{Description et Acteurs concernés} \\
+        \hline
+        \textbf{Centre de Communication} & Messagerie instantanée privée (\textit{Communication Hub}) permettant des échanges directs entre \textbf{Admin, Enseignant et Parent}. \\
+        \hline
+        \textbf{Synchronisation Familiale} & Utilisation de codes QR (\textit{Family Sync}) entre \textbf{Parent et Élève} pour une liaison et une connexion rapide et sécurisée. \\
+        \hline
+    \end{tabular}
+    \caption{Besoins fonctionnels de type permissions partagées}
+\end{table}
+
+\subsubsection*{Fonctionnalités Universelles}
+Ces fonctionnalités sont disponibles pour tous les utilisateurs du système sans distinction de rôle~:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}p{10.5cm}|}
+        \hline
+        \textbf{Fonctionnalité} & \textbf{Description} \\
+        \hline
+        \textbf{Authentification} & Connexion sécurisée avec vérification à deux facteurs (2FA) optionnelle par email (désactivée par défaut). \\
+        \hline
+        \textbf{Récupération} & Fonctionnalité de réinitialisation du mot de passe en cas d'oubli. \\
+        \hline
+        \textbf{Profil utilisateur} & Consultation des données personnelles en lecture seule (modification non autorisée). \\
+        \hline
+        \textbf{Notifications push} & Alertes en temps réel pour le suivi scolaire, les absences et les annonces. \\
+        \hline
+        \textbf{Assistant IA Gemini} & Accès à l'assistant interactif pour une aide à l'apprentissage et à l'organisation. \\
+        \hline
+        \textbf{Thème (Clair/Sombre)} & Possibilité de basculer l'interface de l'application entre le mode clair et le mode sombre selon la préférence de l'utilisateur. \\
+        \hline
+    \end{tabular}
+    \caption{Fonctionnalités universelles applicables à tous les acteurs}
+\end{table}
+
+%% 2.2.2 Diagramme de cas d'utilisation
+\subsection{Diagrammes de cas d'utilisation}
+Pour offrir une vue détaillée et structurée du fonctionnement de notre application mobile, nous avons décliné les cas d'utilisation en trois catégories distinctes, en accord avec la restructuration de nos besoins fonctionnels. Chaque diagramme détaille les interactions spécifiques, partagées ou universelles entre les acteurs (Administrateur, Enseignant, Parent, Élève) et le système.
+
+\subsubsection*{1. Cas d'utilisation spécifiques par rôle}
+Ce diagramme illustre les fonctionnalités exclusives à chaque profil d'utilisateur, telles que la gestion académique pour l'admin ou la saisie des notes pour l'enseignant.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Resources/Diagrams/use-case-not-common.jpg}
+    \caption{Diagramme de cas d'utilisation spécifique par rôle}
+    \label{fig:uc_not_common}
+\end{figure}
+
+\subsubsection*{2. Cas d'utilisation des permissions partagées}
+Ce diagramme met en évidence les interactions collaboratives, notamment le centre de communication et la synchronisation familiale via QR Code.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Resources/Diagrams/use-case-some-common.jpg}
+    \caption{Diagramme de cas d'utilisation des permissions partagées}
+    \label{fig:uc_some_common}
+\end{figure}
+
+\subsubsection*{3. Cas d'utilisation universels}
+Ce diagramme regroupe les fonctionnalités accessibles à tous les acteurs sans distinction, comme l'authentification, l'assistant IA et la gestion du profil.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Resources/Diagrams/use-case-all-common.jpg}
+    \caption{Diagramme de cas d'utilisation universels}
+    \label{fig:uc_all_common}
+\end{figure}
+
+%% 2.2.3 Besoins non-fonctionnels
+\subsection{Besoins non-fonctionnels}
+En complément des fonctionnalités principales, les applications doivent respecter plusieurs exigences non fonctionnelles garantissant une expérience utilisateur optimale, une performance élevée et une sécurité renforcée. Ces exigences assurent également la fiabilité et la pérennité du système. Elles sont définies comme suit~:
+
+\begin{itemize}
+    \item[$\rightarrow$] \textbf{Expérience utilisateur~:} Interface fluide, intuitive et ergonomique, avec un design moderne et une accessibilité optimisée pour tous les profils d'utilisateurs.
+    \item[$\rightarrow$] \textbf{Sécurité~:} Authentification des utilisateurs, gestion stricte des droits d'accès via Sanctum~\cite{Sanctum} et chiffrement des données sensibles pour garantir la confidentialité et l'intégrité des informations scolaires.
+    \item[$\rightarrow$] \textbf{Notifications et alertes en temps réel~:} Envoi d'alertes push pour informer les parents et les élèves des événements importants (nouvelles notes, absences, mises à jour d'emploi du temps, etc.).
+    \item[$\rightarrow$] \textbf{Compatibilité~:} Prise en charge des plateformes mobiles, développée avec un framework cross-platform pour adresser une large audience.
+    \item[$\rightarrow$] \textbf{Disponibilité~:} Service accessible 24/7 avec tolérance aux pannes (utilisation de base de données relationnelles stables) pour assurer la continuité des opérations scolaires.
+    \item[$\rightarrow$] \textbf{Performance et évolutivité~:} Optimisation des temps de réponse de l'API, gestion efficace des ressources lors des appels au module d'Intelligence Artificielle, et architecture évolutive permettant l'ajout de nouvelles fonctionnalités sans dégradation des performances.
+\end{itemize}
+
+%% 2.3 Pilotage du projet avec Scrum
+\section{Pilotage du projet avec Scrum}
+Dans le cadre de notre projet, nous avons adopté la méthodologie Scrum, un cadre de travail agile qui nous permet de gérer efficacement le développement de notre application. Cette approche nous aide à organiser les tâches de manière itérative et incrémentale, garantissant ainsi une adaptation rapide aux besoins des utilisateurs et une meilleure collaboration au sein de l'équipe.
+
+%% 2.3.1 Équipe et rôle
+\subsection{Équipe et rôle}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{8cm}|>{\raggedright\arraybackslash}p{7cm}|}
+        \hline
+        \textbf{Rôle} & \textbf{Membre} \\
+        \hline
+        Le Propriétaire du Produit (Product Owner) & Berhail Roua \& Mhatheb Arij \\
+        \hline
+        Le Scrum Master & Mr. Rahal Mohamed \\
+        \hline
+        L'Équipe de Développement (Development Team) & Berhail Roua \& Mhatheb Arij \\
+        \hline
+    \end{tabular}
+    \caption{Rôles et membres de l'équipe}
+\end{table}
+
+Chaque semaine, des réunions de suivi sont organisées afin de faire le point sur l'état d'avancement de notre projet. Ces séances de travail sont essentielles pour assurer une coordination optimale, garantir l'alignement sur nos objectifs et maintenir une dynamique de progression continue.
+
+Au cours de ces réunions, nous analysons les tâches réalisées, identifions les éventuelles difficultés rencontrées, et planifions les prochaines étapes à entreprendre. Grâce à leur expertise, les encadrants apportent des conseils pertinents, orientent les décisions techniques et facilitent la résolution des problèmes.
+
+Dans notre projet, la méthodologie Scrum~\cite{ScrumOrg} a été adoptée pour structurer le développement. Cette répartition des rôles a permis une gestion efficace, une communication fluide et un avancement cohérent du projet.
+
+%% 2.3.2 Backlog du Produit
+\subsection{Backlog du Produit}
+Dans la méthode Scrum, le Product Backlog représente une liste priorisée et évolutive des besoins du projet, exprimés sous forme de User Stories centrées sur l'utilisateur. Il oriente l'équipe vers les fonctionnalités à forte valeur ajoutée dès les premiers sprints, garantissant ainsi une gestion agile, itérative et adaptative. Tableau du backlog~:
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{8.5cm}|>{\centering\arraybackslash}p{2cm}|}
+        \hline
+        \textbf{ID} & \textbf{Fonctionnalité} & \textbf{User Story} & \textbf{Priorité} \\
+        \hline
+        1 & Création de compte & En tant qu'administrateur, je souhaite créer et gérer les comptes pour tous les acteurs scolaires. & Élevée \\
+        \hline
+        2 & Authentification et 2FA & En tant qu'utilisateur, je souhaite me connecter avec la vérification à deux facteurs pour sécuriser mon accès. & Élevée \\
+        \hline
+        3 & Connexion par QR Code & En tant que parent, je souhaite me connecter via un QR Code généré par mon enfant ou par moi-même. & Élevée \\
+        \hline
+        4 & Consultation de l'emploi du temps & En tant qu'élève ou enseignant, je souhaite explorer mes plannings via une interface moderne. & Élevée \\
+        \hline
+        5 & Assistance IA (Gemini) & En tant qu'utilisateur, je souhaite accéder à un assistant IA éducatif pour obtenir de l'aide. & Moyenne \\
+        \hline
+        6 & Enregistrement des notes & En tant qu'enseignant, je souhaite enregistrer les notes avec saisie groupée. & Élevée \\
+        \hline
+        7 & Consultation des résultats & En tant que parent, je souhaite consulter l'historique des notes de mon enfant. & Élevée \\
+        \hline
+        8 & Signalement d'absences & En tant qu'enseignant, je souhaite signaler les absences avec saisie en masse. & Élevée \\
+        \hline
+        9 & Notifications push (FCM) & En tant qu'utilisateur, je souhaite recevoir des notifications push en temps réel. & Élevée \\
+        \hline
+        10 & Messagerie interne & En tant qu'administrateur, enseignant ou parent, je souhaite communiquer via un système de messagerie intégré. & Moyenne \\
+        \hline
+        11 & Annonces scolaires & En tant qu'administrateur, je souhaite publier des annonces pour tout l'établissement ou par classe. & Moyenne \\
+        \hline
+        12 & Thème sombre & En tant qu'utilisateur, je souhaite basculer entre le mode clair et le mode sombre. & Faible \\
+        \hline
+        13 & Consultation du profil & En tant qu'utilisateur, je souhaite consulter mes informations personnelles (Lecture seule). & Moyenne \\
+        \hline
+        14 & Réinitialisation de mot de passe & En tant qu'utilisateur, je souhaite réinitialiser mon mot de passe en cas d'oubli. & Élevée \\
+        \hline
+    \end{tabular}
+    \caption{Product Backlog du projet}
+\end{table}
+
+%% 2.3.3 Planification de Sprint
+\subsection{Planification de Sprint}
+Après avoir défini l'ensemble des fonctionnalités à développer, nous avons entamé la planification du projet en les répartissant en sprints successifs. Cette structuration permet une gestion itérative et progressive du développement, comme illustré dans la figure suivante.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Resources/sprints.jpg}
+    \caption{Découpage du projet en sprints}
+    \label{fig:sprints}
+\end{figure}
+
+%% 2.3.4 Diagramme de Gantt
+\subsection{Diagramme de Gantt}
+Un diagramme de Gantt est un outil de gestion de projet qui aide à la planification et à l'ordonnancement de projets de toutes tailles, bien qu'il soit particulièrement utile pour simplifier des projets complexes. La figure ci-dessous montre le diagramme de Gantt de notre projet.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Resources/gantt.jpg}
+    \caption{Diagramme de Gantt}
+    \label{fig:diagramme_gantt}
+\end{figure}
+
+%% 2.4 Environnement de travail
+\section{Environnement de travail}
+Dans cette section, nous analysons en détail les technologies, outils et langages de programmation sélectionnés pour le développement de notre projet. Chaque choix technologique a été motivé par des critères de performance, de fiabilité et d'adéquation aux besoins spécifiques du système, garantissant ainsi une solution robuste, évolutive et efficace.
+
+%% 2.4.1 Environnement Matériel
+\subsection{Environnement Matériel}
+Le développement des applications a été réalisé sur un environnement matériel performant afin d'assurer une exécution fluide et des tests efficaces. Les caractéristiques des équipements utilisés sont détaillées ci-dessous~:
+
+\begin{itemize}
+    \item[$\rightarrow$] \textbf{Ordinateur de développement~:} Le développement a été effectué sur un PC portable offrant des performances adaptées aux exigences du projet~:
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{8cm}|}
+        \hline
+        \textbf{Entité} & \textbf{Description} \\
+        \hline
+        Processeur & Intel\textsuperscript{\textregistered} Core\texttrademark{} i5 \\
+        \hline
+        RAM & 16 Go DDR4 \\
+        \hline
+        Stockage & 512 Go SSD \\
+        \hline
+        Système d'exploitation & Windows 11 \\
+        \hline
+    \end{tabular}
+    \caption{Caractéristiques du PC de développement}
+\end{table}
+
+\begin{itemize}
+    \item[$\rightarrow$] \textbf{Environnement de test et émulation~:} Pour les tests et simulations, un émulateur Android a été utilisé afin de garantir la compatibilité et l'optimisation des applications sur les appareils mobiles~:
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{10cm}|}
+        \hline
+        \textbf{Entité} & \textbf{Description} \\
+        \hline
+        Modèle & Émulateur Android (ou smartphone physique) \\
+        \hline
+        API & API 33 (Android 13) \\
+        \hline
+    \end{tabular}
+    \caption{Caractéristiques de l'environnement de test mobile}
+\end{table}
+
+%% 2.4.2 Environnement Logiciel
+\subsection{Environnement Logiciel}
+Le choix de l'environnement logiciel est une étape déterminante dans la réussite d'un projet informatique. Il permet d'assurer une productivité optimale, une qualité de développement élevée et une gestion efficace des différentes phases du projet.
+
+Dans cette section, nous présenterons les outils et technologies qui ont été rigoureusement sélectionnés pour garantir une performance, une stabilité et une évolutivité maximales. Ces outils sont regroupés en trois catégories~:
+\begin{itemize}
+    \item Environnements de développement et outils de programmation.
+    \item Technologies utilisées pour le développement du projet.
+    \item Outils de gestion, de modélisation et de collaboration.
+\end{itemize}
+
+\subsubsection*{Environnements de Développement et Outils de Programmation}
+Un environnement de développement efficace est indispensable pour garantir une écriture fluide du code, un débogage efficace et une intégration continue sans friction.
+
+\textbf{Visual Studio Code~:} Visual Studio Code (VS Code)~\cite{VSCode} est l'éditeur de code principal utilisé dans ce projet. Développé par Microsoft, il offre~:
+\begin{itemize}
+    \item Une interface moderne et personnalisable.
+    \item Un support avancé pour PHP, Python et Dart, avec l'auto-complétion et la coloration syntaxique.
+    \item Une intégration fluide pour la gestion des versions avec Git.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-vscode.jpg} 
+    \caption{Logo Visual Studio Code}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{Android Studio~:} L'IDE officiel de Google~\cite{AndroidStudio} pour le développement mobile, utilisé principalement pour~:
+\begin{itemize}
+    \item Tester et simuler l'application sur différents appareils virtuels.
+    \item Optimiser les performances grâce aux outils d'analyse intégrés.
+    \item Déboguer le code Dart et Flutter de manière efficace.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-android-studio.jpg} 
+    \caption{Logo Android Studio}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{Postman~:} Postman~\cite{Postman} est un outil incontournable pour tester les API et assurer une communication fluide entre le backend (Laravel) et le frontend (Flutter). Il permet~:
+\begin{itemize}
+    \item D'envoyer et recevoir des requêtes HTTP rapidement.
+    \item D'automatiser les tests pour éviter les erreurs.
+    \item D'améliorer la sécurité et la stabilité des endpoints API.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-postman.jpg} 
+    \caption{Logo Postman}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{Mailtrap~\cite{Mailtrap}~:} Mailtrap est une plateforme de test d'emails sécurisée utilisée pour simuler, inspecter et déboguer l'envoi de courriels (2FA, réinitialisation de mot de passe) sans envoyer de vrais messages aux utilisateurs.
+\begin{itemize}
+    \item Interception sécurisée des emails sortants du serveur Laravel.
+    \item Analyse du rendu HTML et des en-têtes des messages.
+    \item Validation des flux d'authentification 2FA par email.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-mailtrap.jpg} 
+    \caption{Logo Mailtrap}
+\end{figure}
+\vspace{0.5cm}
+
+\subsubsection*{Technologies et Langages Utilisés}
+Le projet repose sur un ensemble de technologies modernes et puissantes garantissant une rapidité, une sécurité et une extensibilité accrues.
+
+\textbf{Dart~:} Dart~\cite{Dart} est un langage orienté objet développé par Google, spécialement conçu pour les interfaces utilisateur réactives. Il offre~:
+\begin{itemize}
+    \item Une exécution ultra rapide grâce à son moteur JIT et AOT.
+    \item Une syntaxe claire et accessible, idéale pour le développement mobile.
+    \item Une compatibilité native avec Flutter.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-dart.jpg} 
+    \caption{Logo Dart}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{Flutter~:} Flutter~\cite{Flutter} est un framework UI open-source permettant de développer des applications performantes et attrayantes pour Android et iOS. Il se distingue par~:
+\begin{itemize}
+    \item Son moteur graphique avancé (Skia / Impeller).
+    \item Son rendu fluide et ses animations personnalisables.
+    \item Son unique base de code pour plusieurs plateformes.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-flutter.jpg} 
+    \caption{Logo Flutter}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{PHP~:} PHP~\cite{PHP} est le langage de base utilisé pour le développement de la logique serveur de notre application. Il permet~:
+\begin{itemize}
+    \item L'exécution rapide des scripts côté serveur.
+    \item Une intégration aisée avec la base de données MySQL.
+    \item Une large compatibilité et flexibilité pour les futurs développements.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-php.jpg}
+    \caption{Logo PHP}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{Laravel~:} Laravel~\cite{Laravel} est le framework PHP moderne sur lequel s'appuie le backend de l'école pour assurer~:
+\begin{itemize}
+    \item Une architecture MVC stricte et sécurisée.
+    \item Une gestion efficace des requêtes d'authentification et de permissions.
+    \item Une communication fluide avec la base de données via l'ORM Eloquent.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-laravel.jpg}
+    \caption{Logo Laravel}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{MySQL~:} MySQL~\cite{MySQL} est un système de base de données relationnelle robuste, parfaitement adapté aux besoins de gestion d'une école. Ses avantages incluent~:
+\begin{itemize}
+    \item Un stockage sécurisé et structuré des utilisateurs, des notes et des classes.
+    \item Des performances élevées pour les requêtes complexes.
+    \item Une interconnexion native et optimisée avec Laravel.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-mysql.jpg} 
+    \caption{Logo MySQL}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{Google Gemini AI SDK~:} L'intelligence artificielle de l'application repose sur le SDK Google Generative AI (Gemini)~\cite{GeminiAI}, intégré directement côté client dans l'application Flutter.
+\begin{itemize}
+    \item Génération de réponses intelligentes et contextuelles pour l'accompagnement éducatif.
+    \item Filtrage éducatif côté client pour garantir des réponses appropriées au contexte scolaire.
+    \item Affichage riche des réponses avec support Markdown complet.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-gemini.jpg} 
+    \caption{Logo Google Gemini}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{Firebase Cloud Messaging (FCM)~:} Firebase~\cite{Firebase} est utilisé pour les notifications push en temps réel.
+\begin{itemize}
+    \item Envoi de notifications push aux utilisateurs lors d'événements importants (nouvelles notes, absences, examens).
+    \item Gestion des tokens FCM par utilisateur pour un ciblage précis.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-firebase.jpg}
+    \caption{Logo Firebase}
+\end{figure}
+\vspace{0.5cm}
+
+
+
+
+\subsubsection*{Outils de Gestion, Modélisation et Collaboration}
+Pour assurer une organisation optimale, nous avons utilisé plusieurs outils collaboratifs et de modélisation.
+
+\textbf{Structuration UML~:} Le langage Unified Modeling Language (UML) est la norme utilisée pour concevoir et documenter notre architecture logicielle de manière claire et compréhensible.
+\begin{itemize}
+    \item Standardisation de la documentation technique.
+    \item Clarification des interactions et du comportement du système.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-uml.jpg}
+    \caption{Logo UML}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{StarUML~:} StarUML~\cite{StarUML} est l'outil puissant de modélisation qui a été utilisé pour la conception visuelle de nos diagrammes. Il a permis de produire~:
+\begin{itemize}
+    \item Des diagrammes de cas d'utilisation et de séquence précis.
+    \item Une documentation technique normalisée prête à être intégrée au rapport.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-start-uml.jpg}
+    \caption{Logo StarUML}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{LaTeX~\cite{LaTeX}~:} LaTeX est un langage et système de composition de documents très répandu dans le milieu académique, garantissant une typographie professionnelle.
+\begin{itemize}
+    \item Mise en page élégante, rigoureuse et automatisée pour les rapports scientifiques.
+    \item Gestion dynamique et puissante de la bibliographie et des références croisées.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-latex.jpg} 
+    \caption{Logo LaTeX}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{Overleaf~\cite{Overleaf}~:} Overleaf est un éditeur collaboratif en ligne spécialement conçu pour compiler le langage LaTeX de manière fluide et sécurisée.
+\begin{itemize}
+    \item Travail collaboratif en temps réel sans nécessiter d'installation lourde.
+    \item Compilation automatique sur le cloud et gestion intégrée des packages logiciels.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-overleaf.jpg} 
+    \caption{Logo Overleaf}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{Git~\cite{Git}~:} Git est le système de contrôle de version distribué utilisé tout au long du développement.
+\begin{itemize}
+    \item Suivi granulaire des modifications du code source.
+    \item Gestion sécurisée des branches pour le développement des fonctionnalités.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-git.jpg}
+    \caption{Logo Git}
+\end{figure}
+\vspace{0.5cm}
+
+\textbf{GitHub~\cite{GitHub}~:} GitHub est la plateforme d'hébergement utilisée en conjonction avec Git pour centraliser le dépôt du projet.
+\begin{itemize}
+    \item Sauvegarde sécurisée du code dans le cloud.
+    \item Facilitation du travail collaboratif et révision du code.
+\end{itemize}
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=3cm]{Resources/Logos/logo-github.jpg}
+    \caption{Logo GitHub}
+\end{figure}
+\vspace{0.5cm}
+
+%% 2.5 Architecture du système
+\section{Architecture du système}
+La conception d'un système informatique performant repose avant tout sur une architecture logicielle rigoureusement pensée. Dans le cadre de notre projet, qui intègre plusieurs types d'utilisateurs (parents, enseignants, élèves, administrateurs) et une dimension d'intelligence artificielle intégrée au client, il s'avère essentiel d'adopter un modèle architectural garantissant clarté, modularité et maintenabilité du code.
+
+Pour répondre à ces exigences, nous avons opté pour une architecture API à deux tiers (Client Mobile et Serveur Métier)~\cite{Fowler}, dont la logique backend s'appuie sur le paradigme performant des services RESTful. L'intelligence artificielle est intégrée directement dans le client via le SDK Google Gemini, éliminant le besoin d'un microservice dédié.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Resources/architecture.jpg}
+    \caption{Architecture logique du système (2-Tiers)}
+    \label{fig:architecture}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Le Client (Application Mobile Flutter)~:}
+    L'application mobile constitue l'interface visible par l'utilisateur. Développée avec Flutter, elle offre une expérience utilisateur moderne, fluide et intuitive. Chaque type d'utilisateur dispose d'une interface spécifique et adaptée à son rôle~:
+    \begin{itemize}
+        \item Élève~: consultation des emplois du temps, notes en temps réel, génération de QR Codes.
+        \item Enseignant~: saisies des absences et des notes en masse.
+        \item Parent~: suivi des résultats, consultation de l'assiduité, sélection d'enfant.
+        \item Administrateur~: gestion complète des entités de l'école.
+    \end{itemize}
+    La communication avec le serveur s'effectue via des appels HTTP RESTful, en utilisant les méthodes GET, POST, PUT et DELETE. L'intelligence artificielle (Google Gemini) est intégrée directement dans le client via le SDK Dart, avec un filtre éducatif garantissant des réponses appropriées. Les notifications push sont gérées via Firebase Cloud Messaging.
+
+    \item \textbf{Le Serveur Métier (Backend Laravel/MySQL)~:}
+    Il représente la couche centrale de gestion des données et de la logique métier. Nous avons utilisé l'ORM Eloquent de Laravel pour interagir avec la base de données relationnelle MySQL, structurant ainsi les données de l'école de façon sûre et performante. Le serveur gère~:
+    \begin{itemize}
+        \item L'authentification sécurisée via Sanctum~\cite{Sanctum} (tokens, 2FA, QR Login).
+        \item Le contrôle d'accès basé sur les rôles (RBAC).
+        \item Les opérations CRUD sur toutes les entités scolaires.
+        \item L'envoi de notifications push via Firebase Cloud Messaging.
+        \item La mise en cache des réponses fréquentes pour optimiser les performances.
+    \end{itemize}
+\end{itemize}
+
+\section{Modélisation statique : Diagramme de classes global}
+Après avoir défini l'architecture du système, nous présentons le diagramme de classes global. Ce diagramme constitue l'épine dorsale de notre base de données et illustre les relations complexes entre les différentes entités (utilisateurs, classes, notes, absences, etc.). Il offre une vue d'ensemble des entités et de leurs relations, constituant le socle architectural sur lequel repose l'ensemble de l'application.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Resources/Diagrams/dia-class-global.jpg}
+    \caption{Diagramme de classes global du système}
+    \label{fig:class_global}
+\end{figure}
+
+%% 2.6 Conclusion
+\section{Conclusion}
+Ce chapitre a constitué une étape fondamentale dans la structuration de notre projet. Nous avons d'abord procédé à une analyse détaillée des besoins, en distinguant clairement les exigences fonctionnelles de celles non fonctionnelles, tout en identifiant les acteurs clés du système et en précisant leurs interactions. Cette analyse nous a permis d'élaborer un Backlog produit cohérent, base de notre planification selon la méthodologie Agile. Nous avons ensuite découpé le projet en plusieurs sprints pour assurer une progression itérative et maîtrisée. Enfin, nous avons justifié le choix matériel, logiciel et architectural, et établi la modélisation statique à travers le diagramme de classes global.
+
+Dans le chapitre suivant, nous entamerons la phase de réalisation, en abordant le développement pratique selon les orientations définies précédemment.

@@ -1,0 +1,22 @@
+@startuml uc_darkmode
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Utilisateur as user
+
+usecase "Ouvrir les paramètres\nde l'application" as UC1
+usecase "Basculer l'interrupteur\nde thème" as UC2
+usecase "Appliquer le thème\navec transitions animées" as UC3
+usecase "Sauvegarder la préférence\nlocalement" as UC4
+
+user -- UC1
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+
+note right of UC4 : Persisté dans les\npréférences locales
+
+@enduml

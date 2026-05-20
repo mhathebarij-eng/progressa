@@ -1,0 +1,30 @@
+@startuml uc_messaging
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Administrateur as admin
+actor Enseignant as teacher
+actor Parent as parent
+
+usecase "Consulter la liste\ndes conversations" as UC1
+usecase "Créer une nouvelle\nconversation" as UC2
+usecase "Sélectionner un\ndestinataire" as UC3
+usecase "Rédiger et\nenvoyer un message" as UC4
+usecase "Notifier le destinataire" as UC5
+usecase "Aucune conversation\n(inviter à démarrer)" as UC6
+usecase "Erreur réseau\n(mise en attente)" as UC7
+
+admin -- UC1
+teacher -- UC1
+parent -- UC1
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC4 ..> UC5 : <<include>>
+UC1 ..> UC6 : <<extend>>
+UC5 ..> UC7 : <<extend>>
+
+@enduml

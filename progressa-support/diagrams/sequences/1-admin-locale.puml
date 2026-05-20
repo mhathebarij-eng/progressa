@@ -1,0 +1,64 @@
+@startuml AdminLocale
+hide footbox
+title Diagramme de Séquence - Gestion d'Administration Locale
+
+actor "Super Admin" as Admin
+boundary "Interface Utilisateur" as UI
+control "Système (Backend)" as Backend
+entity "Base de Données" as DB
+
+Admin -> UI: Accéder à l'interface d'administration
+activate UI
+UI -> Backend: Demander la liste des administrateurs
+activate Backend
+Backend -> DB: Récupérer les comptes ayant le rôle administrateur
+activate DB
+DB --> Backend: Liste des administrateurs
+deactivate DB
+Backend --> UI: Retourner les données
+deactivate Backend
+UI --> Admin: Afficher le tableau des administrateurs
+
+alt Création d'un administrateur
+    Admin -> UI: Saisir les informations (Nom, Email, Mot de passe)
+    UI -> Backend: Soumettre les données du nouvel administrateur
+    activate Backend
+    Backend -> Backend: Sécuriser le mot de passe
+    Backend -> DB: Enregistrer le nouveau compte administrateur
+    activate DB
+    DB --> Backend: Confirmation d'enregistrement
+    deactivate DB
+    Backend --> UI: Confirmer le succès
+    deactivate Backend
+    UI --> Admin: Afficher le succès et la liste mise à jour
+
+else Modification d'un administrateur
+    Admin -> UI: Modifier les informations d'un administrateur
+    UI -> Backend: Soumettre les modifications
+    activate Backend
+    Backend -> DB: Mettre à jour le compte
+    activate DB
+    DB --> Backend: Confirmation de mise à jour
+    deactivate DB
+    Backend --> UI: Confirmer le succès
+    deactivate Backend
+    UI --> Admin: Afficher la liste mise à jour
+
+else Suppression d'un administrateur
+    Admin -> UI: Confirmer la suppression d'un administrateur
+    UI -> Backend: Envoyer l'ordre de suppression
+    activate Backend
+    Backend -> DB: Retirer le compte
+    activate DB
+    DB --> Backend: Confirmation de suppression
+    deactivate DB
+    Backend --> UI: Confirmer le retrait
+    deactivate Backend
+    UI --> Admin: Afficher la liste sans l'administrateur
+end
+
+deactivate UI
+
+note right of UI : L'interface est intuitive et affiche des\nmessages de succès pour chaque opération.
+
+@enduml

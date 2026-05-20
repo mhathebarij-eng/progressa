@@ -1,0 +1,31 @@
+@startuml use_case_sprint4
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Administrateur as admin
+actor Enseignant as teacher
+actor "Élève" as student
+actor Parent as parent
+
+usecase "Interagir avec\nl'assistant IA Gemini" as UC1
+usecase "Consulter et modifier\nle profil" as UC2
+usecase "Gérer les entités\nscolaires (CRUD)" as UC3
+
+admin -- UC1
+admin -- UC2
+admin -- UC3
+
+teacher -- UC1
+teacher -- UC2
+
+student -- UC1
+student -- UC2
+
+parent -- UC1
+parent -- UC2
+
+note right of UC3 : Réservé à\nl'administrateur
+
+@enduml

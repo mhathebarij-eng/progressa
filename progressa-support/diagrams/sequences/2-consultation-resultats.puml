@@ -1,0 +1,24 @@
+@startuml Consultation_Resultats
+hide footbox
+title Diagramme de Séquence - Consultation des Résultats Scolaires
+
+actor Utilisateur
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+Utilisateur -> FE: Consulter mes notes
+activate FE
+FE -> BE: Demander les notes et résultats
+activate BE
+BE -> DB: Récupérer les notes et coefficients
+activate DB
+DB --> BE: Liste des évaluations
+deactivate DB
+BE --> FE: Retourner les données scolaires
+deactivate BE
+FE -> FE: Calculer les moyennes par matière
+FE --> Utilisateur: Afficher graphiques et rapports
+deactivate FE
+
+@enduml

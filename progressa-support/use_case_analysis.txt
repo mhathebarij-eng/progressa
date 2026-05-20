@@ -1,0 +1,40 @@
+Synthèse des besoins fonctionnels - Système Progressa
+(Conformité avec le Chapitre 2 du rapport)
+
+Note : L'authentification est un prérequis pour toutes les fonctionnalités. La 2FA est optionnelle et désactivée par défaut.
+
+1. Besoins Spécifiques par Rôle
+-------------------------------
+👑 Administrateur (Admin)
+   - Gestion des utilisateurs (Création et modification des profils : Enseignants, Élèves, Parents)
+   - Contrôle des données (Gestion des annonces, classes, matières, périodes académiques, sessions/trimestres)
+   - Logistique académique (Gestion des inscriptions, calendriers d'examens, emplois du temps globaux)
+
+🎓 Enseignant
+   - Gestion de l'assiduité (Enregistrement et gestion de la présence des élèves)
+   - Gestion des notes (Saisie et modification des notes et évaluations)
+
+👨‍👩‍👧 Parent
+   - Accès multi-profil (Bascule entre les profils des enfants associés)
+   - Suivi scolaire (Consultation en Lecture seule : notes, assiduité, examens, emplois du temps, annonces)
+
+📖 Élève
+   - Tableau de bord personnel (Consultation en Lecture seule : notes, assiduité, dates d'examens, emplois du temps)
+
+2. Permissions Partagées
+------------------------
+💬 Centre de Communication (Admin, Enseignant, Parent)
+   - Messagerie instantanée privée (Pairings : Enseignant ↔ Parent, Parent ↔ Admin, Admin ↔ Enseignant)
+   - Remarque : Les élèves sont exclus de la messagerie pour des raisons de sécurité.
+
+📲 Synchronisation Familiale (Parent, Élève)
+   - Génération et scan de codes QR pour liaison et connexion rapide entre membres d'une même famille (Family Sync).
+
+3. Fonctionnalités Universelles (Tous les utilisateurs)
+-------------------------------------------------------
+🔐 Authentification : Connexion sécurisée (Option 2FA par email, Off par défaut)
+🔄 Récupération : Réinitialisation du mot de passe en cas d'oubli
+👤 Profil : Consultation des données personnelles (Lecture seule)
+🔔 Notifications : Alertes push en temps réel (Notes, absences, annonces)
+🤖 Assistant IA : Interaction avec Gemini AI pour l'aide éducative
+🌓 Apparence : Basculement entre Mode Clair et Mode Sombre

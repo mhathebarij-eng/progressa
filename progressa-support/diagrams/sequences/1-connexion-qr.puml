@@ -1,0 +1,40 @@
+@startuml Connexion_QR
+hide footbox
+title Diagramme de Séquence - Connexion par Code QR
+
+actor "Utilisateur Adéquat" as UA
+boundary "Interface Mobile (Connectée)" as FE_A
+actor "Utilisateur à Connecter" as UB
+boundary "Interface Mobile (Déconnectée)" as FE_B
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+UA -> FE_A: Demander accès QR
+activate FE_A
+FE_A -> BE: Demander jeton QR
+activate BE
+BE -> DB: Créer jeton temporaire (15 min)
+activate DB
+DB --> BE: Jeton généré
+deactivate DB
+BE --> FE_A: Afficher le Code QR
+deactivate BE
+deactivate FE_A
+
+UB -> FE_B: Scanner le Code QR
+activate FE_B
+FE_B -> BE: Vérifier jeton QR
+activate BE
+BE -> DB: Valider l'identité et les liens
+activate DB
+DB --> BE: Authentification confirmée
+deactivate DB
+BE --> FE_B: Connexion réussie (Token Sanctum)
+deactivate BE
+FE_B --> UB: Accès au Tableau de bord
+deactivate FE_B
+
+note right of UA : Utilisateur déjà connecté\n(Élève ou Parent)
+note left of UB : Nouvel utilisateur\n(Élève ou Parent)
+
+@enduml

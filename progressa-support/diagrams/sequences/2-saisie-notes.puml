@@ -1,0 +1,34 @@
+@startuml Saisie_Notes
+hide footbox
+title Diagramme de Séquence - Saisie Groupée des Notes
+
+actor Enseignant
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+Enseignant -> FE: Sélectionner Classe et Matière
+activate FE
+FE -> BE: Demander la liste des élèves
+activate BE
+BE -> DB: Requête des élèves inscrits
+activate DB
+DB --> BE: Liste des apprenants
+deactivate DB
+BE --> FE: Afficher le formulaire groupé
+deactivate BE
+
+Enseignant -> FE: Saisir les notes et valider
+activate FE
+FE -> BE: Enregistrer les notes en masse
+activate BE
+BE -> DB: Enregistrer les nouvelles notes
+activate DB
+DB --> BE: Confirmation
+deactivate DB
+BE --> FE: Saisie enregistrée avec succès
+deactivate BE
+FE --> Enseignant: Afficher message de réussite
+deactivate FE
+
+@enduml

@@ -1,0 +1,158 @@
+\section{Développement du Sprint 1}
+
+\subsection{Introduction}
+Ce premier sprint est consacré à la mise en place de l'architecture backend, à la configuration de la base de données et au développement du système d'authentification complet. Il constitue le socle technique sur lequel repose l'ensemble de l'application. Les fonctionnalités développées incluent la connexion multi-rôle, la vérification à deux facteurs par email, la connexion sécurisée par QR Code et la réinitialisation du mot de passe.
+
+\subsection{Backlog du Sprint 1}
+L'objectif de ce sprint est de poser les fondations de l'application en mettant en place les éléments clés suivants~:
+\begin{itemize}
+    \item Mise en place de l'architecture backend et configuration de la base de données~;
+    \item Développement des points de terminaison de l'API pour l'authentification~;
+    \item Création de l'interface de connexion multi-rôle avec redirection intelligente~;
+    \item Implémentation du système de vérification à deux facteurs (2FA) par email~;
+    \item Intégration du mécanisme de connexion sécurisée par QR Code~;
+    \item Développement d'une interface d'administration locale des comptes.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{8.5cm}|>{\centering\arraybackslash}p{2cm}|}
+        \hline
+        \textbf{ID} & \textbf{Fonctionnalité} & \textbf{User Story} & \textbf{Priorité} \\
+        \hline
+        1 & Authentification multi-rôle & En tant qu'utilisateur, je souhaite me connecter avec mon email et mot de passe et être redirigé vers l'interface correspondant à mon rôle. & Élevée \\
+        \hline
+        2 & Vérification 2FA & En tant qu'utilisateur, je souhaite vérifier mon identité via un code envoyé par email lors de la connexion. & Élevée \\
+        \hline
+        3 & Connexion par QR Code & En tant qu'utilisateur (parent ou élève), je souhaite me connecter via un QR Code sécurisé. & Élevée \\
+        \hline
+        4 & Réinitialisation du mot de passe & En tant qu'utilisateur, je souhaite réinitialiser mon mot de passe en cas d'oubli via un lien sécurisé. & Élevée \\
+        \hline
+        5 & Administration locale & En tant que super-admin, je souhaite gérer (créer, modifier, supprimer) les comptes administrateurs depuis une interface dédiée sur le backend. & Moyenne \\
+        \hline
+    \end{tabular}
+    \caption{Backlog du Sprint 1}
+\end{table}
+
+\subsection{Conception}
+
+\subsubsection*{Diagrammes de séquence}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/1-authentification.jpg}
+    \caption{Diagramme de séquence -- S'authentifier}
+    \label{fig:seq_auth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/1-verification-2fa.jpg}
+    \caption{Diagramme de séquence -- Vérifier le code 2FA}
+    \label{fig:seq_2fa}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/1-connexion-qr.jpg}
+    \caption{Diagramme de séquence -- Se connecter par QR Code}
+    \label{fig:seq_qr}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/1-reinitialisation-mdp.jpg}
+    \caption{Diagramme de séquence -- Réinitialiser le mot de passe}
+    \label{fig:seq_reset}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/1-admin-locale.jpg}
+    \caption{Diagramme de séquence -- Gestion d'Administration Locale}
+    \label{fig:seq_admin_locale}
+\end{figure}
+
+\subsection{Interface}
+Ce premier sprint a été consacré à la conception et au développement des interfaces d'authentification et de sécurité. Il s'agit de la première expérience utilisateur avec l'application, il est donc crucial qu'elle soit fluide, moderne et sécurisée.
+
+\subsubsection*{1. Interface de connexion}
+L'écran de connexion constitue le point d'entrée de l'application. Il propose un formulaire épuré permettant la saisie de l'email et du mot de passe, avec une redirection intelligente basée sur le rôle de l'utilisateur.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/auth/page-login.jpg}
+    \caption{Interface de connexion multi-rôle}
+    \label{fig:ui_login}
+\end{figure}
+
+\subsubsection*{2. Vérification à deux facteurs (2FA)}
+Après la saisie des identifiants, l'utilisateur est redirigé vers l'écran de vérification 2FA. L'interface propose des champs de saisie avec auto-focus pour une expérience fluide.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/auth/page-2fa.jpg}
+    \caption{Interface de vérification du code 2FA}
+    \label{fig:ui_2fa}
+\end{figure}
+
+\subsubsection*{3. Connexion par QR Code}
+Cette fonctionnalité de synchronisation familiale (\textit{Family Sync}) permet aux membres d'une famille (Parent et Élève) de générer un QR Code sécurisé après vérification mutuelle, et à l'autre membre de scanner ce code pour s'authentifier instantanément.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/auth/page-login-scan-qr.jpg}
+    \caption{Interfaces de génération et de scan du QR Code}
+    \label{fig:ui_qr}
+\end{figure}
+
+\subsubsection*{4. Réinitialisation du mot de passe}
+L'interface de réinitialisation guide l'utilisateur à travers un processus sécurisé de récupération de son accès.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/auth/page-password-reset.jpg}
+    \caption{Interface de réinitialisation du mot de passe}
+    \label{fig:ui_reset}
+\end{figure}
+
+\subsubsection*{5. Interface d'administration locale}
+Une interface d'administration a été mise en place côté backend pour faciliter la gestion initiale du système. Elle permet de gérer les comptes administrateurs en toute sécurité, tout en automatisant l'attribution des rôles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Interfaces/local-adminstration.jpg}
+    \caption{Interface d'administration locale des comptes administrateurs}
+    \label{fig:ui_local_admin}
+\end{figure}
+
+\subsection{Validation et Tests Fonctionnels}
+Afin de garantir la stabilité et la sécurité du module d'authentification développé durant ce sprint, nous avons mené une série de tests fonctionnels. Le tableau suivant récapitule les principaux scénarios de validation.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}p{4cm}|c|}
+        \hline
+        \textbf{ID} & \textbf{Scénario de test} & \textbf{Résultat attendu} & \textbf{Statut} \\
+        \hline
+        T1.1 & Saisie d'identifiants valides avec compte standard. & Redirection vers le tableau de bord approprié au rôle. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T1.2 & Saisie d'identifiants valides mais compte avec 2FA activée. & Redirection vers la saisie du PIN et envoi de l'email. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T1.3 & Tentative de connexion avec un code 2FA erroné. & Refus d'accès avec affichage d'un message d'erreur clair. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T1.4 & Connexion par scan d'un QR Code Parent-Élève sans CIN. & Blocage de sécurité exigeant la saisie du CIN du parent. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T1.5 & Demande de réinitialisation avec un email inexistant. & Refus de l'envoi avec mention « Utilisateur introuvable ». & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T1.6 & Création d'un nouvel administrateur via l'interface locale. & Le compte est créé avec le bon statut et le mot de passe est haché en base. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+    \end{tabular}
+    \caption{Tableau de validation et tests -- Sprint 1}
+    \label{tab:tests_sprint1}
+\end{table}
+
+\subsection*{Conclusion du Sprint 1}
+Dans cette section, nous avons présenté le premier sprint de notre projet, en commençant par la définition du backlog, suivie de la conception technique et du développement des interfaces correspondantes. Ce travail constitue le socle technique du projet, et les prochains efforts porteront sur le deuxième sprint consacré à la gestion académique.

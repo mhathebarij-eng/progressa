@@ -1,0 +1,28 @@
+@startuml Assistant_Gemini
+hide footbox
+title Diagramme de Séquence - Assistant Éducatif IA (Gemini)
+
+actor Utilisateur
+boundary "Interface Mobile" as FE
+database "Cache Local" as Cache
+control "Google Gemini" as AI
+
+Utilisateur -> FE: Poser une question scolaire
+activate FE
+FE -> Cache: Extraire les données scolaires locales (Notes, Absences)
+activate Cache
+Cache --> FE: Contexte scolaire de l'utilisateur
+deactivate Cache
+
+FE -> FE: Construire l'invite (Prompt) enrichie
+FE -> AI: Envoyer la requête sécurisée
+activate AI
+AI -> AI: Analyser et générer la réponse
+AI --> FE: Retourner la réponse textuelle
+deactivate AI
+
+FE -> FE: Formater la réponse (Markdown)
+FE --> Utilisateur: Afficher la réponse personnalisée
+deactivate FE
+
+@enduml

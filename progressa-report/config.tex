@@ -1,0 +1,107 @@
+% If this file is compiled directly, redirect to the real main document.
+\ifdefined\PRISMMAIN\else
+  \input{main}
+  \endinput
+\fi
+
+\documentclass[a4paper,12pt,oneside,openany]{report}
+\usepackage[utf8]{inputenc} % Good practice for French accents
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel} % Sets names to Chapitre, Table des matières, etc.
+\usepackage{amssymb} % Required for mathematical symbols and special bullets
+\usepackage{lmodern} % Use Latin Modern font (standard for professional reports)
+\frenchbsetup{StandardItemLabels=true} 
+\renewcommand{\labelitemi}{—} % Level 1: Small square
+\renewcommand{\labelitemii}{-}        % Level 2: Standard bullet
+\usepackage{microtype} % Better justification and character protrusion
+\usepackage{textcomp} % Required for some characters with lmodern
+\usepackage{pdfpages}
+\usepackage[nottoc]{tocbibind}
+% PAGE LAYOUT
+\usepackage[margin=1in, footskip=0.5in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\usepackage{indentfirst} % Indents the first paragraph of sections
+\setlength{\parindent}{1.5em} % Set the indentation size
+\usepackage{caption}
+
+% TABLES & FIGURES
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{svg}
+
+% HYPERLINKS
+\usepackage[table]{xcolor}
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+\usepackage[colorlinks=true,
+            linkcolor=darkblue,     % Professional blue for internal links
+            citecolor=darkblue,     % Citations
+            filecolor=darkblue,     % File links
+            menucolor=darkblue,
+            runcolor=darkblue,
+            urlcolor=blue]{hyperref} % Blue for external URLs
+\usepackage{url}
+
+% TABLE OF CONTENTS IN MINI FORM
+\usepackage{minitoc}
+\dominitoc
+
+% GLOSSARY SUPPORT
+\usepackage{glossaries}
+
+% Silence tracklang/datatool dialect warning
+\usepackage{silence}
+\WarningFilter{tracklang}{No `datatool' support for dialect `french'}
+\WarningFilter{tracklang}{No `datatool' support for dialect `French'}
+\WarningFilter{latex}{Some font shapes were not available}
+
+% HEADER & FOOTER
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+% Redefine \chaptermark for "Chapitre <n> : <titre>"
+\renewcommand{\chaptermark}[1]{%
+  \markboth{Chapitre \thechapter\ : #1}{}%
+}
+
+\fancypagestyle{myfancy}{
+  \fancyhf{}
+  \fancyhead[R]{\textit{\nouppercase{\leftmark}}} % Chapter title on the right
+  \fancyfoot[L]{Faculté des Sciences de Gafsa}     % School on the left
+  \fancyfoot[R]{\textbf{\thepage}}                 % Bold page number on the right
+  \renewcommand{\headrulewidth}{0.5pt}             % Slightly thicker header line
+  \renewcommand{\footrulewidth}{0.5pt}             % Footer line
+}
+
+\usepackage[font=small,labelfont=bf]{caption}
+\pagestyle{myfancy}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[L]{Faculté des Sciences de Gafsa}%
+  \fancyfoot[R]{\textbf{\thepage}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.5pt}%
+}
+
+% UTILITY PACKAGES
+\usepackage{etoolbox}
+
+\newcommand{\Logobox}[2][1.6cm]{%
+  \begin{minipage}[c][#1][c]{#1}%
+    \centering
+    #2%
+  \end{minipage}%
+}
+
+% calligra removed for pure Latin Modern look
+
+% Translated commands
+\newcommand{\consulted}[1]{consulté le : #1}
+
+\newcommand{\urlconsult}[2]{\\%
+  Disponible sur : \url{#1}\ \\ \consulted{#2}%
+}

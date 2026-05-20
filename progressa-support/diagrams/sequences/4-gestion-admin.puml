@@ -1,0 +1,32 @@
+@startuml Gestion_Admin
+hide footbox
+title Diagramme de Séquence - Gestion des Entités (Administrateur)
+
+actor Administrateur
+boundary "Interface Mobile Admin" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+Administrateur -> FE: Accéder au module de gestion (ex: Classes)
+activate FE
+FE -> BE: Demander la liste des entités
+activate BE
+BE -> DB: Liste des entités scolaires
+DB --> BE: Données actuelles
+BE --> FE: Afficher le tableau de gestion
+deactivate BE
+
+Administrateur -> FE: Créer ou Modifier une entité
+FE -> BE: Requête administrative (CRUD)
+activate BE
+BE -> BE: Valider les droits d'accès (RBAC)
+BE -> DB: Exécuter l'action (Création/Mise à jour)
+activate DB
+DB --> BE: Succès du stockage
+deactivate DB
+BE --> FE: Opération confirmée
+deactivate BE
+FE --> Administrateur: Actualiser l'interface
+deactivate FE
+
+@enduml

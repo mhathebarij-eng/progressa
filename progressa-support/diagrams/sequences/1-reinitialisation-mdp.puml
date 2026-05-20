@@ -1,0 +1,31 @@
+@startuml Reinitialisation_MDP
+hide footbox
+title Diagramme de Séquence - Réinitialisation du Mot de Passe
+
+actor Utilisateur
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+Utilisateur -> FE: Mot de passe oublié ?
+activate FE
+FE -> BE: Demander la réinitialisation (Email)
+activate BE
+BE -> DB: Vérifier existence du compte
+BE -> BE: Envoyer mail de récupération
+BE --> FE: Confirmation d'envoi
+deactivate BE
+
+Utilisateur -> FE: Saisir nouveau mot de passe
+FE -> BE: Soumettre le nouveau mot de passe
+activate BE
+BE -> DB: Mettre à jour le hash du mot de passe
+activate DB
+DB --> BE: Succès
+deactivate DB
+BE --> FE: Mot de passe modifié
+deactivate BE
+FE --> Utilisateur: Rediriger vers Connexion
+deactivate FE
+
+@enduml

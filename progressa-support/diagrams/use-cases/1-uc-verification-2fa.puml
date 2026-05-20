@@ -1,0 +1,30 @@
+@startuml uc_2fa
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Administrateur as admin
+actor Enseignant as teacher
+actor "Élève" as student
+
+usecase "Envoyer code 6 chiffres\npar email" as UC1
+usecase "Saisir le code\nde vérification" as UC2
+usecase "Valider le code\nvia l'API" as UC3
+usecase "Générer token Sanctum\net rediriger" as UC4
+usecase "Afficher erreur\n(code incorrect)" as UC5
+usecase "Demander renvoi\n(code expiré)" as UC6
+
+admin -- UC2
+teacher -- UC2
+student -- UC2
+
+UC2 ..> UC1 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC3 ..> UC5 : <<extend>>
+UC2 ..> UC6 : <<extend>>
+
+note right of UC1 : Validité : 15 minutes
+
+@enduml

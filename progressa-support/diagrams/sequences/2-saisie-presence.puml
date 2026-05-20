@@ -1,0 +1,42 @@
+@startuml Signaler_Absences
+hide footbox
+title Diagramme de Séquence - Signalement des Absences
+
+actor Enseignant
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+control "Firebase (FCM)" as FCM
+actor Parent
+
+Enseignant -> FE: Ouvrir la feuille de présence
+activate FE
+FE -> BE: Demander la liste d'appel
+activate BE
+BE -> DB: Liste des élèves de la session
+activate DB
+DB --> BE: Données des élèves
+deactivate DB
+BE --> FE: Afficher la liste d'appel
+deactivate BE
+
+Enseignant -> FE: Cocher les élèves absents
+activate FE
+FE -> BE: Enregistrer la feuille de présence
+activate BE
+BE -> DB: Stocker les statuts de présence
+activate DB
+DB --> BE: Données enregistrées
+deactivate DB
+
+BE -> FCM: Envoyer alertes d'absence
+activate FCM
+FCM -> Parent: Notification "Absence Injustifiée"
+deactivate FCM
+
+BE --> FE: Opération terminée
+deactivate BE
+FE --> Enseignant: Confirmation (Alertes envoyées)
+deactivate FE
+
+@enduml

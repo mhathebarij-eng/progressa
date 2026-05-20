@@ -1,0 +1,189 @@
+SCHÉMA DE LA BASE DE DONNÉES - PROGRESSA (UML)
+==============================================
+
+CLASSES ET ATTRIBUTS
+--------------------
+
+[ClasseScolaire]
+- nom : String
+- identifiant : String
+- description : Text
+
+[AnnéeAcadémique]
+- année : String
+- dateDébut : Date
+- dateFin : Date
+- estActuelle : Boolean
+
+[TrimestreAcadémique]
+- nom : String
+- dateDébut : Date
+- dateFin : Date
+- estActuel : Boolean
+
+[Utilisateur]
+- prénom : String
+- nom : String
+- email : String
+- motDePasse : String (Haché)
+- téléphone : String
+- rôle : Rôle (Enum)
+- genre : Genre (Enum)
+- statut : StatutUtilisateur (Enum)
+
+[<<enumeration>> Rôle]
+- ADMINISTRATEUR
+- ENSEIGNANT
+- ÉLÈVE
+- PARENT
+
+[École]
+- nom : String
+- identifiant : String
+- adresse : String
+- téléphone : String
+- email : String
+- statut : String
+- description : Text
+
+[Matière]
+- nom : String
+- identifiant : String
+- code : String
+
+[Inscription]
+(Classe d'association ou table de jointure)
+
+[Note]
+- valeur : Float
+- commentaires : Text
+- description : String
+
+[Assiduité]
+- date : Date
+- statut : StatutAssiduité (Enum)
+- session : String
+- motif : Text
+- cheminJustification : String
+- estJustifiée : Boolean
+
+[Annonce]
+- titre : String
+- corps : Text
+- type : String
+- dateDébut : DateTime
+- dateFin : DateTime
+- priorité : String
+- announcable_id : Integer (Polymorphique)
+- announcable_type : String (Polymorphique)
+
+[Conversation]
+(Gérée par associations)
+
+[Message]
+- corps : Text
+- estLu : Boolean
+
+[Examen]
+- titre : String
+- description : Text
+- date : Date
+- heureDébut : Time
+- heureFin : Time
+- type : String
+- salle : String
+
+[ProfilEnseignant]
+- spécialisation : String
+- biographie : Text
+
+[ProfilÉlève]
+- numéroInscription : String
+- idPersonnalisé : String
+- dateNaissance : Date
+- adresse : String
+
+[ProfilParent]
+- profession : String
+
+[EmploiDuTemps]
+- jourSemaine : Integer
+- heureDébut : Time
+- heureFin : Time
+- salle : String
+
+[Vacances]
+- nom : String
+- dateDébut : Date
+- dateFin : Date
+
+[Notification]
+- titre : String
+- corps : Text
+- estLue : Boolean
+
+[JetonFCM]
+- jeton : String
+
+[JetonConnexionQR]
+- jeton : String
+- expireÀ : DateTime
+
+
+ÉNUMÉRATIONS (DÉTAILS)
+---------------------
+
+[<<enumeration>> Genre]
+- MASCULIN
+- FÉMININ
+
+[<<enumeration>> StatutUtilisateur]
+- ACTIF
+- INACTIF
+- SUSPENDU
+
+[<<enumeration>> StatutAssiduité]
+- PRÉSENT
+- ABSENT
+- RETARD
+
+
+LÉGENDE DES RELATIONS
+----------------------
+- A (1) -- (*) B : Un-à-plusieurs (A contient ou référence B).
+- A (1) -- (0..1) B : Un-à-un (profil optionnel).
+- A (*) -- (*) B : Plusieurs-à-plusieurs.
+- L'astérisque (*) représente la multiplicité "plusieurs".
+
+
+RELATIONS ET ASSOCIATIONS
+-------------------------
+
+- École (1) -- (*) Utilisateur : Gère
+- École (1) -- (*) ClasseScolaire : Contient
+- École (1) -- (*) Matière : Propose
+- Utilisateur (1) -- (0..1) ProfilÉlève : Possède
+- Utilisateur (1) -- (0..1) ProfilEnseignant : Possède
+- Utilisateur (1) -- (0..1) ProfilParent : Possède
+- AnnéeAcadémique (1) -- (*) TrimestreAcadémique : Comprend
+- AnnéeAcadémique (1) -- (*) ClasseScolaire : Définit
+- ClasseScolaire (1) -- (*) Inscription : Reçoit
+- Utilisateur (Élève) (*) -- (*) ClasseScolaire : S'inscrit
+- TrimestreAcadémique (1) -- (*) EmploiDuTemps : Organise
+- ClasseScolaire (1) -- (*) EmploiDuTemps : Suit
+- Matière (1) -- (*) EmploiDuTemps : Couvre
+- Utilisateur (Enseignant) (1) -- (*) EmploiDuTemps : Assure
+- Inscription (1) -- (*) Note : Reçoit
+- Matière (1) -- (*) Note : Concerne
+- Examen (1) -- (*) Note : Génère
+- Utilisateur (Parent) (*) -- (*) Utilisateur (Élève) : Suit
+- Conversation (1) -- (*) Message : Contient
+- Utilisateur (2) -- (*) Conversation : Participe
+- Utilisateur (1) -- (*) Annonce : Publie
+- ClasseScolaire (0..1) -- (*) Annonce : Cible
+- Utilisateur (Élève) (1) -- (*) Assiduité : Trace
+- Utilisateur (1) -- (*) Notification : Reçoit
+- Utilisateur (1) -- (*) JetonFCM : Enregistre
+- Utilisateur (1) -- (*) JetonConnexionQR : Utilise
+- Matière (1) -- (*) Examen : Évalue
+- ClasseScolaire (1) -- (*) Examen : Passe

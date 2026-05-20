@@ -1,0 +1,31 @@
+@startuml Publication_Annonce
+hide footbox
+title Diagramme de Séquence - Publication d'Annonce Scolaire
+
+actor Administrateur
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+control "Firebase (FCM)" as FCM
+actor Utilisateurs
+
+Administrateur -> FE: Créer une annonce globale
+activate FE
+FE -> BE: Publier l'annonce
+activate BE
+BE -> DB: Enregistrer l'annonce en base
+activate DB
+DB --> BE: Annonce créée
+deactivate DB
+
+BE -> FCM: Diffuser aux destinataires
+activate FCM
+FCM -> Utilisateurs: Notification "Nouvelle annonce"
+deactivate FCM
+
+BE --> FE: Publication réussie
+deactivate BE
+FE --> Administrateur: Confirmation visuelle
+deactivate FE
+
+@enduml

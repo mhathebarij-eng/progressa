@@ -1,0 +1,140 @@
+\section{Développement du Sprint 3}
+
+\subsection{Introduction}
+Ce sprint est dédié au développement du système de communication et à l'amélioration de l'expérience utilisateur. Il intègre la messagerie interne structurée par discussions, le module de publication d'annonces scolaires, les notifications push en temps réel via Firebase Cloud Messaging, le répertoire de contacts dynamique basé sur les rôles, ainsi que l'implémentation du mode sombre et des micro-animations interactives.
+
+\subsection{Backlog du Sprint 3}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{8.5cm}|>{\centering\arraybackslash}p{2cm}|}
+        \hline
+        \textbf{ID} & \textbf{Fonctionnalité} & \textbf{User Story} & \textbf{Priorité} \\
+        \hline
+        1 & Messagerie interne & En tant qu'administrateur, enseignant ou parent, je souhaite communiquer via un système de messagerie structuré par discussions. & Moyenne \\
+        \hline
+        2 & Annonces scolaires & En tant qu'administrateur, je souhaite publier des annonces pour tout l'établissement ou par classe. & Moyenne \\
+        \hline
+        3 & Notifications push (FCM) & En tant qu'utilisateur, je souhaite recevoir des notifications push en temps réel pour les événements importants. & Élevée \\
+        \hline
+        4 & Répertoire de contacts & En tant qu'utilisateur, je souhaite rechercher et contacter les autres acteurs selon mon rôle. & Moyenne \\
+        \hline
+        5 & Mode sombre et animations & En tant qu'utilisateur, je souhaite basculer entre le mode clair et le mode sombre avec des transitions fluides. & Faible \\
+        \hline
+    \end{tabular}
+    \caption{Backlog du Sprint 3}
+\end{table}
+
+\subsection{Conception}
+
+\subsubsection*{Diagrammes de séquence}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/3-messagerie.jpg}
+    \caption{Diagramme de séquence -- Communiquer via la messagerie}
+    \label{fig:seq_messaging}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/3-publication-annonce.jpg}
+    \caption{Diagramme de séquence -- Publier une annonce}
+    \label{fig:seq_announcement}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/3-reception-notification.jpg}
+    \caption{Diagramme de séquence -- Recevoir les notifications push}
+    \label{fig:seq_notifications}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/3-repertoire-contacts.jpg}
+    \caption{Diagramme de séquence -- Consulter le répertoire de contacts}
+    \label{fig:seq_contacts}
+\end{figure}
+
+\subsection{Interface}
+Dans cette partie, nous exposons les principales interfaces de communication et de personnalisation développées durant ce sprint.
+
+\subsubsection*{1. Messagerie interne}
+L'interface de messagerie offre une vue structurée par fils de discussion, avec un indicateur de messages non lus et une recherche de contacts intégrée.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/page-message-inbox.jpg}
+    \caption{Interface de messagerie interne}
+    \label{fig:ui_messaging}
+\end{figure}
+
+\subsubsection*{2. Annonces scolaires}
+Le fil d'annonces présente les communiqués sous forme de cartes avec support multilingue (FR/AR) et un affichage clair des informations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/only-admin/page-announcement-management.jpg}
+    \caption{Interface du fil d'annonces scolaires}
+    \label{fig:ui_announcements}
+\end{figure}
+
+\subsubsection*{3. Centre de notifications}
+Le centre de notifications affiche les alertes en temps réel avec un badge de compteur et un tri par priorité de lecture.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/page-notifications.jpg}
+    \caption{Interface du centre de notifications}
+    \label{fig:ui_notifications}
+\end{figure}
+
+\subsubsection*{4. Répertoire de contacts}
+Le répertoire permet de rechercher et sélectionner des contacts filtrés par rôle pour initier une conversation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/page-message-contact.jpg}
+    \caption{Interface du répertoire de contacts}
+    \label{fig:ui_contacts}
+\end{figure}
+
+\subsubsection*{5. Mode sombre}
+L'application propose un mode sombre élégant avec des transitions fluides et des micro-animations interactives, offrant un confort visuel optimal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Dark/page-setting-theme.jpg}
+    \caption{Aperçu du mode sombre avec micro-animations}
+    \label{fig:ui_darkmode}
+\end{figure}
+
+\subsection{Validation et Tests Fonctionnels}
+Afin de garantir la fiabilité du système de communication interne, nous avons procédé à plusieurs scénarios de tests fonctionnels. Le tableau suivant en résume les points clés.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}p{4cm}|c|}
+        \hline
+        \textbf{ID} & \textbf{Scénario de test} & \textbf{Résultat attendu} & \textbf{Statut} \\
+        \hline
+        T3.1 & Envoi et réception d'un message direct avec contenu texte. & Affichage instantané du message dans les deux fils de discussion. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T3.2 & Tentative d'envoi d'un message vide. & Désactivation du bouton d'envoi pour éviter le spam. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T3.3 & Consultation de l'annuaire par un Parent cherchant un Élève. & Filtrage appliqué, aucun élève n'apparaît dans la liste de contacts. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T3.4 & Envoi d'une annonce globale et réception de la notification FCM. & Apparition de l'alerte sur le smartphone cible en temps réel. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T3.5 & Basculement du thème clair vers le thème sombre. & Application immédiate et fluide via le Provider local. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+    \end{tabular}
+    \caption{Tableau de validation et tests -- Sprint 3}
+    \label{tab:tests_sprint3}
+\end{table}
+
+\subsection*{Conclusion du Sprint 3}
+Dans cette section, nous avons finalisé le troisième sprint de notre projet. Celui-ci a débuté par la présentation du backlog correspondant, suivie de la conception détaillée et de l'illustration des interfaces conçues pour chaque fonctionnalité. Ce sprint représente une avancée notable dans la mise en œuvre globale, et les prochains efforts seront consacrés au quatrième sprint, dédié à l'intégration de l'intelligence artificielle.

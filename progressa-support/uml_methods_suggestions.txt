@@ -1,0 +1,67 @@
+Suggestions de méthodes pour le diagramme de classes - Progressa
+--------------------------------------------------------------
+
+Voici les méthodes essentielles à ajouter à vos classes pour couvrir l'intégralité 
+des spécifications fonctionnelles (Admin, Enseignant, Parent, Élève, IA, 2FA, QR).
+
+1. Classe : Utilisateur (User)
+   - login(email, password) : Token
+   - logout() : void
+   - verifier2FA(code) : Boolean  // Pour l'authentification sécurisée
+   - activer2FA() : void
+   - reinitialiserMotDePasse(email) : void
+   - mettreAJourPreferences(modeSombre : Boolean) : void
+   - consulterProfil() : UtilisateurData
+
+2. Classe : ProfilEnseignant (TeacherProfile)
+   - saisirNotesGroupees(matiereId, classeId, notesTable) : Boolean
+   - marquerAbsencesMasse(sessionId, presenceTable) : void
+   - consulterEmploiDuTemps() : List<EmploiDuTemps>
+   - getMesMatieres() : List<Matiere>
+   - getMesClasses() : List<ClasseScolaire>
+
+3. Classe : ProfilEleve (StudentProfile)
+   - consulterNotes(trimestreId) : List<Note>
+   - consulterAbsences() : List<Assiduite>
+   - consulterPlanning() : List<EmploiDuTemps>
+   - genererQRConnexion() : JetonConnexionQR  // Pour le Family Sync
+
+4. Classe : ProfilParent (ParentProfile)
+   - basculerProfilEnfant(eleveId) : void  // Multi-profil accès
+   - scannerQRIdentifiant(qrcode) : Boolean  // Connexion rapide
+   - consulterSuiviEnfant(eleveId) : SuiviData
+   - getEnfantsAssocies() : List<ProfilEleve>
+
+5. Classe : Administrateur (Admin)
+   - creerUtilisateur(userData) : Utilisateur
+   - modifierUtilisateur(userId, userData) : void
+   - gererInscriptions(eleveId, classeId) : void
+   - publierAnnonce(titre, corps, cible) : void
+   - configurerTrimestre(nom, dates) : void
+   - planifierCalendrierExamens() : void
+
+6. Classe : Conversation / Message
+   - creerDiscussion(destinataireId) : Conversation
+   - envoyerMessage(corps_texte) : Message
+   - fetchHistoriqueMessage() : List<Message>
+   - marquerCommeLu() : void
+
+7. Classe : Notification
+   - envoyerAlertePush(userId, titre, corps) : void
+   - marquerLue() : void
+   - supprimerNotification() : void
+
+8. Classe : Annonce
+   - diffuserALaClasse(classeId) : void
+   - diffuserGlobalement() : void
+   - masquerAnnonce() : void
+
+9. Service : GeminiAI (ou Interface)
+   - interagirAvecAssistant(prompt) : String
+   - filtrerContenuSensible(texte) : Boolean  // Filtre éducatif
+   - genererReponseFormattee() : MarkdownString
+
+10. Classe : JetonConnexionQR
+    - estValide() : Boolean
+    - expirer() : void
+    - lierUtilisateurs(parent, enfant) : void

@@ -1,0 +1,34 @@
+@startuml use_case_sprint3
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Administrateur as admin
+actor Enseignant as teacher
+actor "Élève" as student
+actor Parent as parent
+
+usecase "Communiquer via\nla messagerie" as UC1
+usecase "Publier une\nannonce scolaire" as UC2
+usecase "Recevoir les\nnotifications push" as UC3
+usecase "Consulter le\nrépertoire de contacts" as UC4
+usecase "Activer le\nmode sombre" as UC5
+
+admin -- UC1
+admin -- UC2
+admin -- UC3
+admin -- UC4
+
+teacher -- UC1
+teacher -- UC3
+teacher -- UC4
+
+student -- UC3
+student -- UC5
+
+parent -- UC1
+parent -- UC3
+parent -- UC5
+
+@enduml

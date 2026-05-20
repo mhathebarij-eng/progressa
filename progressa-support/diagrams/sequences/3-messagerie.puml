@@ -1,0 +1,31 @@
+@startuml Messagerie_Interne
+hide footbox
+title Diagramme de Séquence - Messagerie Interne
+
+actor Expéditeur
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+control "Firebase (FCM)" as FCM
+actor Destinataire
+
+Expéditeur -> FE: Envoyer un message
+activate FE
+FE -> BE: Demander l'envoi du message
+activate BE
+BE -> DB: Archiver le message
+activate DB
+DB --> BE: Message sauvegardé
+deactivate DB
+
+BE -> FCM: Notifier le destinataire
+activate FCM
+FCM -> Destinataire: Notification "Nouveau message"
+deactivate FCM
+
+BE --> FE: Confirmation de livraison
+deactivate BE
+FE --> Expéditeur: Afficher dans la discussion
+deactivate FE
+
+@enduml

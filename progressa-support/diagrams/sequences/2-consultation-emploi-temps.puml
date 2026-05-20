@@ -1,0 +1,24 @@
+@startuml Consultation_Emploi_Temps
+hide footbox
+title Diagramme de Séquence - Consultation de l'Emploi du Temps
+
+actor Utilisateur
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+Utilisateur -> FE: Ouvrir mon planning
+activate FE
+FE -> BE: Demander l'emploi du temps
+activate BE
+BE -> DB: Récupérer les séances de cours
+activate DB
+DB --> BE: Planning hebdomadaire
+deactivate DB
+BE --> FE: Retourner les données
+deactivate BE
+FE -> FE: Mettre en évidence la séance actuelle
+FE --> Utilisateur: Visualisation interactive
+deactivate FE
+
+@enduml

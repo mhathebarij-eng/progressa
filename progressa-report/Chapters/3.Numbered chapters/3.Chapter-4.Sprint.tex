@@ -1,0 +1,111 @@
+\section{Développement du Sprint 4}
+
+\subsection{Introduction}
+Ce dernier sprint marque l'achèvement du développement de notre application. Il est consacré à l'intégration de l'intelligence artificielle via le SDK Google Gemini directement dans l'application Flutter, au développement des filtres de sécurité garantissant des réponses adaptées au cadre pédagogique, à l'optimisation de la gestion du cache local pour une utilisation fluide hors-ligne, ainsi qu'à la réalisation de l'audit final, au polissage de l'interface et aux tests de performance.
+
+\subsection{Backlog du Sprint 4}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{8.5cm}|>{\centering\arraybackslash}p{2cm}|}
+        \hline
+        \textbf{ID} & \textbf{Fonctionnalité} & \textbf{User Story} & \textbf{Priorité} \\
+        \hline
+        1 & Assistant IA (Gemini) & En tant qu'utilisateur, je souhaite accéder à un assistant IA éducatif intégré pour poser des questions et obtenir de l'aide. & Moyenne \\
+        \hline
+        2 & Filtre éducatif de l'IA & En tant qu'administrateur, je souhaite que les réponses de l'IA soient filtrées pour rester dans le cadre scolaire. & Élevée \\
+        \hline
+        3 & Cache local hors-ligne & En tant qu'utilisateur, je souhaite consulter mes données même sans connexion internet. & Moyenne \\
+        \hline
+        4 & Audit et polissage & En tant qu'utilisateur, je souhaite bénéficier d'une interface optimisée, performante et sans bogues. & Élevée \\
+        \hline
+    \end{tabular}
+    \caption{Backlog du Sprint 4}
+\end{table}
+
+\subsection{Conception}
+
+\subsubsection*{Diagrammes de séquence}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/4-assistant-ia.jpg}
+    \caption{Diagramme de séquence -- Interagir avec l'assistant IA Gemini}
+    \label{fig:seq_gemini}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/4-profil-preferences.jpg}
+    \caption{Diagramme de séquence -- Consulter et modifier le profil}
+    \label{fig:seq_profile}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Resources/Diagrams/sequences/4-gestion-admin.jpg}
+    \caption{Diagramme de séquence -- Gérer les entités scolaires}
+    \label{fig:seq_admin}
+\end{figure}
+
+\subsection{Interface}
+Dans cette partie, nous exposons les interfaces développées durant ce dernier sprint, incluant l'assistant IA et l'espace d'administration.
+
+\subsubsection*{1. Assistant IA Gemini}
+L'interface de l'assistant IA offre une expérience de chat moderne avec un support complet du Markdown, incluant la coloration syntaxique du code, les listes et les tableaux. Un bouton flottant « Gemini » est accessible depuis l'écran d'accueil.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/page-gemini.jpg}
+    \caption{Interface de l'assistant IA Gemini}
+    \label{fig:ui_gemini}
+\end{figure}
+
+\subsubsection*{2. Profil utilisateur}
+L'interface du profil affiche les informations personnelles et permet la gestion des préférences de notification (push, email, heures calmes).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/only-admin/page-profile-admin.jpg}
+    \caption{Interface du profil utilisateur}
+    \label{fig:ui_profile}
+\end{figure}
+
+\subsubsection*{3. Espace d'administration}
+Le tableau de bord administrateur offre une interface centralisée pour la gestion complète des utilisateurs, des classes, des matières et des emplois du temps.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8.5cm]{Resources/Interfaces/Light/only-admin/page-management.jpg}
+    \caption{Interface de l'espace d'administration}
+    \label{fig:ui_admin}
+\end{figure}
+
+\subsection{Validation et Tests Fonctionnels}
+Afin de garantir l'efficacité de l'intelligence artificielle et la robustesse des fonctionnalités hors-ligne, nous avons mené la série de tests suivante.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}p{4cm}|c|}
+        \hline
+        \textbf{ID} & \textbf{Scénario de test} & \textbf{Résultat attendu} & \textbf{Statut} \\
+        \hline
+        T4.1 & Requête académique à l'assistant Gemini. & Réponse pertinente générée et structurée en Markdown. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T4.2 & Question inappropriée posée à l'assistant IA. & Déclenchement du filtre éducatif et blocage de la requête. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T4.3 & Consultation de son propre profil (Élève/Parent). & Affichage correct en lecture seule (champs grisés non modifiables). & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T4.4 & Création d'un nouvel utilisateur par l'administrateur. & Ajout réussi dans la base de données après validation RBAC. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+        T4.5 & Coupure réseau et navigation dans l'application. & Affichage réussi des données mises en cache localement via SQLite/Preferences. & \textcolor{green}{\textbf{Succès}} \\
+        \hline
+    \end{tabular}
+    \caption{Tableau de validation et tests -- Sprint 4}
+    \label{tab:tests_sprint4}
+\end{table}
+
+\subsection*{Conclusion du Sprint 4}
+Ce quatrième et dernier sprint a permis de finaliser l'ensemble des fonctionnalités de l'application. L'intégration de l'assistant IA Gemini avec son filtre éducatif constitue l'un des aspects les plus distinctifs de notre solution. L'optimisation du cache local assure une expérience fluide même en mode hors-ligne. Enfin, l'audit final et le polissage de l'interface ont permis de garantir la qualité, la performance et la cohérence visuelle de l'ensemble de l'application.

@@ -1,0 +1,38 @@
+% !TEX root = main.tex
+\def\PRISMMAIN{1}
+\input{config}
+\begin{document}
+
+\pagestyle{myfancy}
+\dominitoc
+\pagenumbering{roman}
+\input{Chapters/1.Preliminary pages/1.Dedication}
+\input{Chapters/1.Preliminary pages/2.Acknowledgements}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\input{Chapters/1.Preliminary pages/3.Abbreviations}
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{Chapters/2.Unnumbered chapters/1.General Introduction}
+\mtcaddchapter
+\mtcaddchapter
+\mtcaddchapter
+
+\input{Chapters/3.Numbered chapters/1.Chapter}
+\input{Chapters/3.Numbered chapters/2.Chapter}
+\input{Chapters/3.Numbered chapters/3.Chapter}
+
+\clearpage
+
+\input{Chapters/2.Unnumbered chapters/2.General Conclusion}
+\adjustmtc
+\input{Chapters/4.Back matter/1.Bibliography}
+\input{Chapters/4.Back matter/2.Webographie}
+\clearpage
+\pagestyle{empty}
+\includepdf[pages=-, link]{Chapters/Abstract.pdf}
+\end{document}

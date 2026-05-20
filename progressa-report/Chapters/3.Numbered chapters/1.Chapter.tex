@@ -1,0 +1,232 @@
+\chapter{Cadre général du projet}
+\minitoc
+\newpage
+
+%% 1.1 Introduction
+\section{Introduction}
+
+Ce chapitre présente le contexte de notre projet de fin d'études. Nous y introduisons d'abord l'établissement d'accueil, puis la problématique qui a motivé notre travail. Nous résumons ensuite les solutions existantes, leurs limites, et la solution que nous proposons. Nous terminons par la méthodologie de travail adoptée.
+
+%% 1.2 Présentation de l'établissement d'accueil
+\section{Présentation de l'établissement d'accueil}
+
+Ce projet de fin d'études a été réalisé au sein de la Faculté des Sciences de Gafsa (FSGF), rattachée à l'Université de Gafsa. La faculté propose des formations scientifiques et techniques et prépare les étudiants à répondre aux besoins du marché de l'emploi.
+
+Dans ce cadre, nous avons mobilisé nos acquis en développement mobile, en conception de systèmes d'information et en intelligence artificielle pour traiter un besoin concret du terrain.
+
+%% 1.3 Problématique
+\section{Problématique}
+
+La gestion des établissements scolaires privés repose encore sur des méthodes traditionnelles qui ne répondent pas toujours aux besoins actuels d'efficacité et de rapidité. L'utilisation d'outils disparates comme les cahiers de notes, les feuilles Excel ou les échanges informels complique le suivi pédagogique des élèves ainsi que la gestion administrative. Cette situation peut entraîner des pertes d'informations, des erreurs de saisie et des retards dans le traitement des données scolaires.
+
+De plus, la communication entre l'administration, les enseignants et les parents d'élèves reste parfois limitée, ce qui peut réduire la transparence et la qualité du suivi des apprenants. Le personnel administratif se retrouve souvent surchargé par des tâches répétitives qui pourraient être automatisées.
+
+Cette situation engendre plusieurs difficultés concrètes. Du côté de l'administration, la gestion manuelle des dossiers des élèves, des emplois du temps, des inscriptions et des résultats scolaires reste une tâche chronophage et sujette aux erreurs. Le croisement des données entre les classes, les enseignants et les matières s'avère particulièrement complexe lorsque l'établissement atteint une certaine taille.
+
+Pour les enseignants, la saisie et le suivi des notes et des absences manquent souvent de fluidité. Les échanges avec les parents se limitent généralement aux réunions périodiques ou à des messages ponctuels, ce qui ne permet pas un accompagnement régulier et réactif des élèves en difficulté.
+
+Du côté des parents, l'accès aux informations relatives à la scolarité de leurs enfants reste restreint. Ils doivent souvent attendre les bulletins trimestriels pour prendre connaissance des résultats, et n'ont pas de visibilité sur les absences, les retards ou les éventuels problèmes de comportement au quotidien.
+
+Quant aux élèves, ils ne disposent pas toujours d'un accès simple et direct à leur emploi du temps, à leurs notes ou aux annonces de l'établissement.
+
+Face à ces constats, la question qui se pose est la suivante~: \textit{comment concevoir et développer une solution mobile intelligente qui centralise la gestion scolaire, facilite la communication entre tous les acteurs de l'établissement et exploite l'intelligence artificielle pour améliorer le suivi pédagogique des élèves dans les écoles privées~?}
+
+%% 1.3.1 Etude de l'existant
+\subsection{Etude de l'existant}
+
+Avant de proposer notre solution, nous avons mené une étude de plusieurs plateformes et applications existantes dans le domaine de la gestion scolaire. L'objectif était d'identifier les fonctionnalités courantes, d'évaluer la couverture fonctionnelle de ces outils et de repérer les aspects qui pourraient être améliorés.
+
+\subsubsection*{a) Madrassati}
+
+Madrassati \cite{Madrassati} est la plateforme numérique officielle mise en place par le Ministère de l'Éducation en Tunisie. Conçue principalement pour le secteur public, elle centralise les informations pédagogiques et administratives des établissements. Parmi ses fonctionnalités principales~:
+
+\begin{itemize}
+    \item Affichage et suivi des notes, des moyennes et des bulletins scolaires officiels.
+    \item Suivi des absences des élèves avec alertes (parfois via SMS).
+    \item Espaces dédiés pour le corps enseignant, les directeurs et les parents (Espace Parent).
+    \item Suivi de l'emploi du temps et des événements administratifs officiels.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Resources/Exist/madrassati.jpg}
+    \caption{Interface de la plateforme Madrassati}
+    \label{fig:exist_madrassati}
+\end{figure}
+
+\subsubsection*{b) Smart School}
+
+Smart School \cite{SmartSchool} est une plateforme tunisienne de gestion scolaire très adoptée par les établissements éducatifs privés. Elle couvre à la fois la gestion administrative courante et la vie scolaire. Ses fonctionnalités incluent~:
+
+\begin{itemize}
+    \item Suivi pédagogique et gestion des cahiers de textes numériques.
+    \item Messagerie intégrée facilitant l'échange entre professeurs et parents.
+    \item Gestion de la scolarité et couverture des aspects financiers (suivi des frais de scolarité).
+    \item Espaces personnalisés (portail élève, portail parent, portail enseignant).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Resources/Exist/smartschools.jpg}
+    \caption{Interface de la plateforme Smart School}
+    \label{fig:exist_smartschool}
+\end{figure}
+
+\subsubsection*{c) Portail de la scolarité}
+
+Le Portail de la scolarité \cite{ScolarWeb} est un environnement numérique officiel mis en place par le Ministère de l'Éducation en Tunisie. Il permet de centraliser les services administratifs et pédagogiques. Parmi ses fonctionnalités~:
+
+\begin{itemize}
+    \item Gestion du parcours de l'élève de l'inscription à la diplomation.
+    \item Modules complets pour les classes, les enseignants et la génération d'emplois du temps.
+    \item Déploiement d'outils e-learning et partage de supports de cours.
+    \item Consultation facile des résultats et suivi de l'assiduité par les parents.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Resources/Exist/scolariteeducation.jpg}
+    \caption{Interface du Portail de la scolarité}
+    \label{fig:exist_scolarite}
+\end{figure}
+
+
+
+%% 1.3.2 Critique de l'existant et problématique
+\subsection{Critique de l'existant et problématique}
+
+L'étude de ces plateformes locales (Madrassati, Smart School, Portail de la scolarité) montre qu'elles sont très utiles au contexte tunisien, mais qu'elles ne répondent pas toujours totalement aux besoins spécifiques et d'innovation des écoles privées modernes.
+
+D'abord, les plateformes comme Madrassati sont strictement conçues pour le secteur public. Elles ont parfois une structure rigide qui ne laisse pas de marge de manœuvre à la gestion interne ou aux spécificités d'une école privée.
+
+Ensuite, bien que des solutions privées (comme Smart School) couvrent les besoins administratifs, elles se concentrent surtout sur le stockage et l'affichage des informations, avec très peu d'apport technologique intelligent (manque d'IA) pour interpréter ces données et réellement accompagner l'élève ou le professeur de manière proactive.
+
+Nous avons aussi constaté que l'expérience mobile sur certaines de ces plateformes reste limitée, s'apparentant davantage à des portails web réactifs qu'à de véritables applications mobiles natives. L'usage mobile étant aujourd'hui central au quotidien, l'absence de fluidité ou d'une ergonomie optimisée peut réduire l'engagement des parents et des élèves.
+
+Enfin, l'absence d'outils modernes de communication unifiée et d'intelligence artificielle fragmente l'information et impose bien souvent aux enseignants d'utiliser d'autres moyens informels (groupes Facebook, WhatsApp) en parallèle.
+
+À partir de ce constat, notre problématique est la suivante~: comment concevoir et développer une solution mobile unique, simple à utiliser et suffisamment flexible, qui centralise la gestion scolaire, améliore la communication entre les acteurs et apporte un appui intelligent au suivi pédagogique dans les écoles privées~?
+
+%% 1.3.3 Solution proposée
+\subsection{Solution proposée}
+
+Au regard des limites observees, nous proposons une application mobile Android dediee a la gestion des ecoles privees. L'objectif est de reunir, dans un seul outil, la gestion scolaire, la communication entre acteurs et des fonctionnalites d'assistance intelligente.
+
+\begin{enumerate}
+
+\item \textbf{Un espace d'administration complet}
+
+L'application offre à l'administration de l'école un tableau de bord centralisé permettant de gérer l'ensemble des données scolaires depuis une seule interface. Cela inclut~:
+
+\begin{itemize}
+    \item La gestion des élèves, des enseignants et des classes avec possibilité d'inscription, de modification et de suppression.
+    \item La gestion des matières, des emplois du temps et des examens.
+    \item La configuration des périodes académiques (années et trimestres).
+    \item La supervision globale des notes, des absences et de la progression des élèves.
+    \item L'attribution des rôles et la gestion des droits d'accès pour chaque type d'utilisateur.
+\end{itemize}
+
+\item \textbf{Un outil de travail pour les enseignants}
+
+Les enseignants disposent d'un espace adapté leur permettant de gérer efficacement leur activité quotidienne~:
+
+\begin{itemize}
+    \item La saisie des notes avec possibilité de saisie groupée pour gagner du temps.
+    \item Le suivi des absences et des présences avec saisie en masse.
+    \item La consultation de l'emploi du temps et des sessions en cours.
+    \item La communication directe avec les parents et les administrateurs via la messagerie intégrée.
+\end{itemize}
+
+\item \textbf{Un accès transparent pour les parents}
+
+L'application permet aux parents de suivre la scolarité de leurs enfants de manière continue et détaillée~:
+
+\begin{itemize}
+    \item La consultation des notes, des moyennes et de la progression académique.
+    \item Le suivi des absences et des retards en temps réel.
+    \item La réception de notifications concernant les annonces de l'établissement.
+    \item La communication avec les enseignants via la messagerie interne.
+    \item L'accès à l'emploi du temps de l'enfant.
+\end{itemize}
+
+\item \textbf{Un espace dédié aux élèves}
+
+Les élèves bénéficient d'un accès simplifié à toutes les informations relatives à leur scolarité~:
+
+\begin{itemize}
+    \item La consultation de leurs notes et de leurs résultats par matière.
+    \item L'accès à leur emploi du temps actualisé.
+    \item La réception des annonces et des notifications de l'établissement.
+    \item La consultation du calendrier des examens.
+\end{itemize}
+
+\item \textbf{L'intégration de l'intelligence artificielle}
+
+L'un des aspects distinctifs de notre solution est l'intégration de l'intelligence artificielle directement côté client, via le SDK Google Gemini AI. Cette approche offre une réactivité maximale et enrichit l'expérience utilisateur~:
+
+\begin{itemize}
+    \item \textbf{Assistant virtuel intelligent (Gemini)~:} un chatbot alimenté par le modèle Gemini de Google est intégré à l'application, permettant aux utilisateurs de poser des questions et d'obtenir des réponses instantanées sur des sujets éducatifs.
+    \item \textbf{Filtre éducatif~:} un mécanisme de filtrage côté client garantit que les réponses de l'IA restent appropriées et centrées sur le contexte scolaire.
+    \item \textbf{Interface riche~:} les réponses de l'IA sont affichées avec un support complet du Markdown, incluant la coloration syntaxique du code, les listes et les tableaux.
+\end{itemize}
+
+\item \textbf{Un module de communication intégré}
+
+La communication entre les différents acteurs de l'école est facilitée par plusieurs mécanismes~:
+
+\begin{itemize}
+    \item Une messagerie interne par conversations permettant les échanges directs entre parents, enseignants et administrateurs.
+    \item Un système d'annonces scolaires consultables par tous les utilisateurs.
+    \item Un module de notifications push en temps réel via Firebase Cloud Messaging (FCM) pour informer les utilisateurs des événements importants (nouvelles notes, absences, examens).
+\end{itemize}
+
+\item \textbf{Un module de sécurité avancé}
+
+L'application intègre des fonctionnalités de sécurité renforcées pour protéger les données et les accès~:
+
+\begin{itemize}
+    \item \textbf{Authentification à deux facteurs (2FA)~:} vérification par code envoyé par email lors de la connexion.
+    \item \textbf{Connexion par QR Code~:} un parent ou un élève peut générer un code QR sécurisé permettant une connexion rapide depuis un autre appareil, avec vérification obligatoire du CIN parental.
+    \item \textbf{Gestion des rôles (RBAC)~:} contrôle d'accès fin basé sur les rôles (admin, enseignant, élève, parent) avec le système Sanctum~\cite{Sanctum} de Laravel.
+\end{itemize}
+
+\end{enumerate}
+
+L'architecture technique retenue pour ce projet repose sur deux composantes principales~: une application mobile Android développée avec le framework Flutter, intégrant directement le SDK Google Gemini AI pour les fonctionnalités d'intelligence artificielle, et un serveur d'API REST construit avec Laravel et sécurisé par le système d'authentification Sanctum~\cite{Sanctum}. Cette architecture à deux tiers garantit une séparation claire des responsabilités tout en offrant une flexibilité et une évolutivité adaptées aux besoins futurs.
+
+%% 1.4 Méthodologie de travail
+\section{Méthodologie de travail}
+
+%% 1.4.1 Choix de l'approche
+\subsection{Choix de l'approche}
+
+Nous avons retenu l'approche agile \textbf{Scrum}~\cite{ScrumGuide, ScrumOrg}. Elle correspond bien à notre projet, car elle permet d'avancer par étapes courtes, d'obtenir des retours réguliers et d'ajuster rapidement les priorités.
+
+Le travail est organisé en sprints de deux à quatre semaines, avec des objectifs précis. Les échanges fréquents au sein de l'équipe nous ont aidés à détecter tôt les difficultés et à garder un rythme de réalisation stable.
+
+%% 1.4.2 L'approche SCRUM pour le développement du projet
+\subsection{L'approche SCRUM pour le développement du projet}
+
+Dans Scrum, le projet est découpé en \textbf{Sprints}. À la fin de chaque sprint, nous livrons une version fonctionnelle qui permet de valider les choix effectués et de préparer l'itération suivante.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Resources/scrum.jpg}
+    \caption{Cycle de vie de l'approche Scrum}
+    \label{fig:scrum_cycle}
+\end{figure}
+
+L'approche Scrum met en jeu trois rôles principaux~:
+
+\begin{itemize}
+    \item \textbf{Le Scrum Master~:} il veille au respect du cadre Scrum et aide l'équipe à lever les blocages.
+
+    \item \textbf{Le Product Owner~:} il définit et priorise le Product Backlog selon les besoins métier.
+
+    \item \textbf{L'équipe de développement~:} elle conçoit, développe et teste les fonctionnalités prévues à chaque sprint.
+\end{itemize}
+
+%% 1.5 Conclusion
+\section{Conclusion}
+
+Dans ce chapitre, nous avons présenté le cadre général du projet, la problématique et les limites des solutions existantes. Nous avons ensuite décrit la solution proposée et le choix de Scrum pour organiser le travail. Le chapitre suivant détaille la préparation du projet, notamment les besoins et les choix techniques.

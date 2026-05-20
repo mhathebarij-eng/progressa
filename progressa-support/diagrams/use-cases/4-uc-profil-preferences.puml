@@ -1,0 +1,26 @@
+@startuml uc_profile
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Utilisateur as user
+
+usecase "Récupérer le profil\n(cache ou API)" as UC1
+usecase "Consulter les données\npersonnelles" as UC2
+usecase "Modifier les préférences\n(notifications, heures calmes)" as UC3
+usecase "Enregistrer les\nmodifications via l'API" as UC4
+usecase "Afficher confirmation" as UC5
+usecase "Données en cache\n(affichage instantané)" as UC6
+
+user -- UC1
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC4 ..> UC5 : <<include>>
+UC1 ..> UC6 : <<extend>>
+
+note right of UC2 : Nom, rôle,\nemail, classe
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml uc_auth
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Administrateur as admin
+actor Enseignant as teacher
+actor "Élève" as student
+actor Parent as parent
+
+usecase "Saisir email\net mot de passe" as UC1
+usecase "Vérifier les identifiants\nvia API Sanctum" as UC2
+usecase "Générer un token\nd'authentification" as UC3
+usecase "Rediriger selon\nle rôle" as UC4
+usecase "Vérifier le code 2FA" as UC5
+usecase "Afficher message\nd'erreur" as UC6
+
+admin -- UC1
+teacher -- UC1
+student -- UC1
+parent -- UC1
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC2 ..> UC5 : <<extend>>
+UC2 ..> UC6 : <<extend>>
+
+note right of UC5 : Activé si 2FA\nest configuré
+
+@enduml

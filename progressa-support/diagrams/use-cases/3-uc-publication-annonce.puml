@@ -1,0 +1,26 @@
+@startuml uc_announcement
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Administrateur as admin
+
+usecase "Remplir le formulaire\n(titre, contenu, portée)" as UC1
+usecase "Valider la publication" as UC2
+usecase "Enregistrer l'annonce\nvia l'API" as UC3
+usecase "Déclencher notifications\npush aux destinataires" as UC4
+usecase "Afficher dans le fil\nd'annonces" as UC5
+usecase "Champs obligatoires\nmanquants" as UC6
+
+admin -- UC1
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC3 ..> UC5 : <<include>>
+UC1 ..> UC6 : <<extend>>
+
+note right of UC1 : Portée : globale\nou par classe
+
+@enduml

@@ -1,0 +1,21 @@
+@startuml Reception_Notification
+hide footbox
+title Diagramme de Séquence - Réception de Notification Push
+
+actor Utilisateur
+boundary "Interface Mobile" as FE
+control "Firebase (FCM)" as FCM
+
+FCM -> FE: Délivrer notification push
+activate FE
+FE -> FE: Déclencher alerte système
+FE -> FE: Mettre à jour badge d'icône
+FE --> Utilisateur: Afficher la bannière de notification
+
+Utilisateur -> FE: Cliquer sur la notification
+FE -> FE: Analyser les données (ActionID)
+FE -> FE: Rediriger vers l'écran concerné
+FE --> Utilisateur: Afficher les détails de l'événement
+deactivate FE
+
+@enduml

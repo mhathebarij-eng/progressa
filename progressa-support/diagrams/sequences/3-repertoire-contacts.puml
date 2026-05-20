@@ -1,0 +1,23 @@
+@startuml Consultation_Repertoire
+hide footbox
+title Diagramme de Séquence - Consultation du Répertoire de Contacts
+
+actor Utilisateur
+boundary "Interface Mobile" as FE
+control "API Laravel" as BE
+entity "Base de Données" as DB
+
+Utilisateur -> FE: Ouvrir le répertoire
+activate FE
+FE -> BE: Demander la liste des contacts
+activate BE
+BE -> DB: Rechercher contacts autorisés
+activate DB
+DB --> BE: Liste des contacts (Prof, Parent, etc.)
+deactivate DB
+BE --> FE: Retourner la liste
+deactivate BE
+FE --> Utilisateur: Afficher les contacts disponibles
+deactivate FE
+
+@enduml

@@ -1,0 +1,21 @@
+@startuml Selecteur_Profil_Enfant
+hide footbox
+title Diagramme de Séquence - Sélecteur de Profil Enfant
+
+actor Parent
+boundary "Interface Mobile" as FE
+database "Cache Local" as Cache
+
+Parent -> FE: Cliquer sur le sélecteur d'enfant
+activate FE
+FE -> FE: Afficher la liste des enfants liés
+Parent -> FE: Sélectionner un enfant (ex: Ahmed)
+FE -> Cache: Charger le contexte d'Ahmed
+activate Cache
+Cache --> FE: Données locales (Notes, Planning)
+deactivate Cache
+FE -> FE: Actualiser tous les écrans du tableau de bord
+FE --> Parent: Vue personnalisée pour Ahmed
+deactivate FE
+
+@enduml

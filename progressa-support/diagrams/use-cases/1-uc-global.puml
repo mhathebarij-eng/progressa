@@ -1,0 +1,35 @@
+@startuml use_case_sprint1
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Administrateur as admin
+actor Enseignant as teacher
+actor "Élève" as student
+actor Parent as parent
+
+usecase "S'authentifier" as UC1
+usecase "Vérifier le code 2FA" as UC2
+usecase "Générer un QR Code\nsécurisé" as UC3
+usecase "Se connecter\npar QR Code" as UC4
+usecase "Réinitialiser\nle mot de passe" as UC5
+
+admin -- UC1
+admin -- UC5
+
+teacher -- UC1
+teacher -- UC5
+
+student -- UC1
+student -- UC3
+student -- UC4
+student -- UC5
+
+parent -- UC3
+parent -- UC4
+parent -- UC5
+
+UC2 .up.> UC1 : <<extend>>
+
+@enduml

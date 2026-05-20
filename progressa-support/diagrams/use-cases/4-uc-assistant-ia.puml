@@ -1,0 +1,29 @@
+@startuml uc_gemini
+left to right direction
+
+
+skinparam packageStyle rectangle
+
+actor Utilisateur as user
+
+usecase "Ouvrir l'interface\nde chat" as UC1
+usecase "Saisir une question\néducative" as UC2
+usecase "Vérifier via le filtre\néducatif côté client" as UC3
+usecase "Envoyer la requête\nau SDK Gemini" as UC4
+usecase "Afficher la réponse\n(Markdown complet)" as UC5
+usecase "Question hors cadre\nscolaire (bloquer)" as UC6
+usecase "Erreur de connexion\nau SDK" as UC7
+
+user -- UC1
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC4 ..> UC5 : <<include>>
+UC3 ..> UC6 : <<extend>>
+UC4 ..> UC7 : <<extend>>
+
+note right of UC3 : Filtre éducatif\ncôté client
+note right of UC5 : Support : code,\nlistes, tableaux
+
+@enduml
